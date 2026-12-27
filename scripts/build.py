@@ -120,7 +120,8 @@ def is_abs(u):
 
 
 def image_of(a):
-    img = (a.get("image") or "").strip()
+    # our own branded poster first (user: no other outlet's image on the site; also gives Facebook a crawlable og:image)
+    img = (a.get("poster") or a.get("image") or "").strip()
     if not img:
         vid = yt_id(a.get("video"))
         if vid:
@@ -438,7 +439,7 @@ def build_articles(arts):
         rel += [x for x in arts if x is not a and x not in rel]
         rel = rel[:4]
         src = ""
-        if a.get("source_url") or a.get("source_name"):
+        if a.get("show_source") and (a.get("source_url") or a.get("source_name")):  # user: hide source unless very important
             name = esc(a.get("source_name") or a.get("source_url"))
             src = (f'<p class="source">سرچینه: <a href="{esc(a["source_url"])}" target="_blank" rel="noopener nofollow">{name}</a></p>'
                    if a.get("source_url") else f'<p class="source">سرچینه: {name}</p>')

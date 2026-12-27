@@ -3,6 +3,8 @@
 import json, os, re, time, hashlib, datetime as dt, urllib.request
 from ai import classify, headlines, fix_terms
 from render_poster import render_many
+from cleanimg import clean as clean_img
+import base64
 NEWS = "https://raw.githubusercontent.com/abdurahmanqarar-netizen/bodyatlas/main/nibras/data/news.json"
 KABUL = dt.timezone(dt.timedelta(hours=4, minutes=30))
 MAX_AGE_H = float(os.environ.get("MAX_AGE_H", "4"))
@@ -30,26 +32,60 @@ def fetch_img(url, out):
     except Exception as e:
         print("img fail", url[:100], e); return False
 
+def get_clean_photo(it, news, out):
+    """Clean photo for this item: its own image cropped free of logos/text, else a clean image of the same story
+    from another source, else ''."""
+    tk = toks(it["title"] + " " + (it.get("text") or "")[:200])
+    cands = [it] + sorted([x for x in news if x is not it and x.get("image") and x["image"] != it["image"]
+                           and len(tk & toks(x["title"] + " " + (x.get("text") or "")[:200])) / max(1, len(tk | toks(x["title"]))) > 0.25],
+                          key=lambda x: -len(tk & toks(x["title"])))[:2]
+    raw = out.replace(".jpg", "-src.jpg")
+    for c in cands:
+        if not fetch_img(c["image"], raw): continue
+        try:
+            ok = clean_img(raw, out)
+        except Exception as e:
+            print("clean error", e); ok = None
+        os.path.exists(raw) and os.remove(raw)
+        if ok:
+            if c is not it: print("clean photo from other source", c.get("sourceName"))
+            return out
+    print("no clean photo for", it["title"][:60])
+    return ""
+
 def redo_pending():
+    """Re-make pending (and today's published auto) posters: clean photo, fresh poster text, new poster."""
     q = load("data/queue.json", {"items": []}); jobs = []
-    pend = [it for it in q["items"] if it.get("status") == "pending"]
-    try:
-        hl = headlines(pend)
-        for n, it in enumerate(pend):
-            if hl.get(n): it["headline"] = hl[n]
-    except Exception as e:
-        print("headline redo failed:", e)
-    for it in q["items"]:
-        if it.get("status") != "pending": continue
+    doc = load("data/articles.json", {"articles": []})
+    today = now().strftime("%Y-%m-%d")
+    pend = [it for it in q["items"] if it.get("status") == "pending" and it.get("type") != "reel"]
+    pend += [a for a in doc["articles"] if a.get("auto") and (a.get("published") or "").startswith(today)]
+    if os.environ.get("REDO_TEXT", "1") == "1":
+        try:
+            hl = headlines(pend)
+            for n, it in enumerate(pend):
+                if hl.get(n): it["headline"] = hl[n]
+        except Exception as e:
+            print("headline redo failed:", e)
+    for it in pend:
         img = it.get("image") or ""
-        if img and not img.startswith("http"): img = "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/" + img
+        if img and not img.startswith("http") and os.path.exists(img) and not it.get("img_clean"):
+            src = img.replace(".jpg", "-src.jpg"); os.replace(img, src)
+            try: ok = clean_img(src, img)
+            except Exception as e: print("clean error", e); ok = None
+            if not ok: img = ""; it["image"] = ""
+            os.path.exists(src) and os.remove(src)
+            it["img_clean"] = True
+        elif img.startswith("http"):
+            img = ""; it["image"] = ""
+        purl = ("data:image/jpeg;base64," + base64.b64encode(open(img, "rb").read()).decode()) if img else ""
         p = it.get("poster") or f"images/auto/{it['slug']}-poster.jpg"
-        p = p.replace("-poster-l.jpg", "-poster.jpg").replace("-poster.jpg", "-poster-l.jpg")
-        jobs.append((it.get("headline") or it["title"], it.get("location", ""), img, p)); it["poster"] = p
+        p = p.replace("-poster-c.jpg", "-poster.jpg").replace("-poster-l.jpg", "-poster.jpg").replace("-poster.jpg", "-poster-c.jpg")
+        jobs.append((it.get("headline") or it["title"], it.get("location", ""), purl, p)); it["poster"] = p
     ok = set(render_many(jobs))
-    for it in q["items"]:
-        if it.get("poster") and it["poster"] not in ok and it.get("status") == "pending" and not os.path.exists(it["poster"]): it["poster"] = ""
-    save("data/queue.json", q); print("redo", len(ok), "/", len(jobs))
+    for it in pend:
+        if it.get("poster") and it["poster"] not in ok and not os.path.exists(it["poster"]): it["poster"] = ""
+    save("data/queue.json", q); save("data/articles.json", doc); print("redo", len(ok), "/", len(jobs))
 
 def main():
     if os.environ.get("REDO_POSTERS") == "1": redo_pending()
@@ -107,15 +143,16 @@ def main():
         aid = "a" + it["id"][:9]
         date = now().strftime("%Y-%m-%d")
         photo = f"images/auto/{date}-{aid}.jpg"
-        if not fetch_img(it["image"], photo): photo = ""
+        photo = get_clean_photo(it, news, photo)  # user rule: never another outlet's poster/logo
         poster = f"images/auto/{date}-{aid}-poster.jpg"
-        jobs.append((o["headline"] or o["title"], o.get("location", ""), it["image"], poster, "breaking" if dec == "breaking" else None))
+        purl = ("data:image/jpeg;base64," + base64.b64encode(open(photo, "rb").read()).decode()) if photo else ""
+        jobs.append((o["headline"] or o["title"], o.get("location", ""), purl, poster, "breaking" if dec == "breaking" else None))
         plans.append((dec, it, o, aid, photo, poster))
     done = set(render_many(jobs)) if jobs else set()
     for dec, it, o, aid, photo, poster in plans:
         art = {"id": aid, "title": o["title"], "headline": o["headline"], "summary": o["summary"],
                "body": o["body"], "category": o["category"] if o["category"] in ("afghanistan", "world", "politics", "economy", "sports", "health", "tech") else "afghanistan",
-               "location": o.get("location", ""), "image": photo or it["image"], "poster": poster if poster in done else "",
+               "location": o.get("location", ""), "image": photo, "poster": poster if poster in done else "",
                "video": it.get("video", ""), "source_name": it["sourceName"], "source_url": it["url"],
                "breaking": dec == "breaking", "important": bool(it.get("important")), "auto": True,
                "news_time": it.get("time", ""), "published": kiso(), "updated": kiso(), "slug": f"{now().strftime('%Y-%m-%d')}-{aid}"}
