@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 POSTER = "https://abdurahmanqarar-netizen.github.io/bodyatlas/nibras/poster/"
 # user 2026-12-27: use the «نیم پینل» (half) template most of the time
 def pick_template():
-    return "half" if random.random() < float(os.environ.get("HALF_SHARE", "0.75")) else "classic"
+    return "half" if random.random() < float(os.environ.get("HALF_SHARE", "1")) else "classic"
 
 def render_many(jobs):
     """jobs: list of (headline, location, image_url, out_path). Returns list of ok paths."""
