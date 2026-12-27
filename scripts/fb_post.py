@@ -44,8 +44,17 @@ for a in arts:
     lines += ["", "📰 بشپړ خبر: " + link, "", " ".join(x for x in [HASH.get(a.get("category"), ""), "#النبراس", "#AlNibras"] if x)]
     msg = "\n".join(lines)
     img = a.get("poster") or a.get("image") or ""
+    local = img if img and not img.startswith("http") and os.path.exists(img) else ""
     if img and not img.startswith("http"): img = RAW + img.lstrip("/")
-    if img:
+    res = None
+    if local:  # upload the file itself: the raw URL is not live until this run's commit is pushed
+        import fbapi
+        fbapi._tok = TOKEN
+        res = fbapi.post_photo(local, msg)
+        if "error" in res: print("upload failed:", res["error"][:300]); res = None
+    if res is not None:
+        pass
+    elif img:
         res = call(f"{PAGE}/photos", {"url": img, "caption": msg, "access_token": TOKEN})
         if "error" in res:
             print("photo failed, trying link post:", res["error"][:300])
