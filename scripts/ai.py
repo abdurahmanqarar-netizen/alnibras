@@ -45,14 +45,15 @@ SCHEMA = {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
     "i": {"type": "INTEGER"}, "decision": {"type": "STRING", "enum": ["auto", "review", "skip"]},
     "reason": {"type": "STRING"}, "title": {"type": "STRING"}, "headline": {"type": "STRING"},
     "summary": {"type": "STRING"}, "body": {"type": "STRING"}, "location": {"type": "STRING"},
-    "category": {"type": "STRING"}, "story": {"type": "STRING"}},
+    "category": {"type": "STRING"}, "story": {"type": "STRING"}, "dup": {"type": "BOOLEAN"}},
     "required": ["i", "decision", "title", "headline", "summary", "body", "location", "category", "story"]}}
 
-def classify(items):
+def classify(items, recent=()):
     lines = []
     for n, it in enumerate(items):
         lines.append(f"### {n}\nسرچینه: {it['sourceName']} ({it['lang']})\nسرلیک: {it['title']}\nمتن: {it.get('text','')[:1400]}")
-    out = gen(RULES + "\n\nخبرونه:\n\n" + "\n\n".join(lines) + "\n\nد هر خبر لپاره یو JSON شی ورکړئ، i د خبر شمېره ده.", SCHEMA)
+    rec = ("\n\nدا خبرونه مخکې خپاره یا لیست ته تللي (که نوی خبر د همدې یوې پېښې په اړه وي، dup = true ورکړئ):\n" + "\n".join("- " + t for t in recent)) if recent else ""
+    out = gen(RULES + rec + "\n\nخبرونه:\n\n" + "\n\n".join(lines) + "\n\nد هر خبر لپاره یو JSON شی ورکړئ، i د خبر شمېره ده.", SCHEMA)
     return {o["i"]: o for o in out if isinstance(o, dict) and "i" in o}
 
 

@@ -82,18 +82,19 @@ def main():
     batch = fresh[:PER_RUN]
     if not batch:
         save("data/auto_state.json", state); print("nothing new"); return
-    res = classify(batch)
+    recent = [a.get('title', '') for a in arts[-40:]] + [q.get('title', '') for q in queue['items'][:40]]
+    res = classify(batch, recent)
     known = [toks(a.get("title")) for a in arts[-80:]] + [toks(q.get("title")) for q in queue["items"]]
     jobs, plans, auto_n = [], [], 0
     os.makedirs("images/auto", exist_ok=True)
     for n, it in enumerate(batch):
         state["seen"][it["id"]] = t0
         o = res.get(n)
-        if not o or o["decision"] == "skip": continue
+        if not o or o["decision"] == "skip" or o.get("dup"): continue
         sk = re.sub(r"\W+", "-", (o.get("story") or "").lower()).strip("-")
         if sk and sk in state["stories"]: continue
         tk = toks(o["title"])
-        if any(k and tk and len(tk & k) / len(tk | k) > 0.5 for k in known): continue
+        if any(k and tk and len(tk & k) / len(tk | k) > 0.35 for k in known): continue
         dec = o["decision"]
         if dec == "auto" and auto_n >= MAX_AUTO: dec = "review"
         if dec == "auto": auto_n += 1
