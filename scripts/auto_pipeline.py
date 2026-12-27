@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Auto pipeline: news.json -> AI classify -> poster -> publish (auto) or review queue."""
+import json, os, re, time, hashlib, datetime as dt, urllib.request
+from ai import classify
+from render_poster import render_many
+NEWS = "https://raw.githubusercontent.com/abdurahmanqarar-netizen/bodyatlas/main/nibras/data/news.json"
+KABUL = dt.timezone(dt.timedelta(hours=4, minutes=30))
+MAX_AGE_H = float(os.environ.get("MAX_AGE_H", "4"))
+PER_RUN = 12
+MAX_AUTO = int(os.environ.get("MAX_AUTO", "2"))
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
+
+def load(p, d):
+    try: return json.load(open(p, encoding="utf-8"))
+    except Exception: return d
+def save(p, o): json.dump(o, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+def now(): return dt.datetime.now(KABUL)
+def kiso(d=None): return (d or now()).astimezone(KABUL).strftime("%Y-%m-%dT%H:%M:%S+04:30")
+def toks(t):
+    t = re.sub(r"[\u064B-\u065F\u0670]", "", (t or "").lower()); t = re.sub(r"[^\w\s]", " ", t)
+    return {w for w in t.split() if len(w) > 2}
+
+def fetch_img(url, out):
+    try:
+        req = urllib.request.Request(url, headers=UA)
+        with urllib.request.urlopen(req, timeout=30) as r:
+            b = r.read()
+        if len(b) < 3000: return False
+        open(out, "wb").write(b); return True
+    except Exception as e:
+        print("img fail", url[:100], e); return False
+
+def main():
+    state = load("data/auto_state.json", {"seen": {}, "stories": {}})
+    arts_doc = load("data/articles.json", {"articles": []}); arts = arts_doc["articles"]
+    queue = load("data/queue.json", {"items": []})
+    news = json.load(urllib.request.urlopen(urllib.request.Request(NEWS, headers=UA), timeout=60))["items"]
+    t0 = time.time()
+    # forget old memory
+    cut = t0 - 3 * 86400
+    state["seen"] = {k: v for k, v in state["seen"].items() if v > cut}
+    state["stories"] = {k: v for k, v in state["stories"].items() if v > t0 - 86400}
+    first = not state.get("init")
+    fresh = []
+    for it in news:
+        if it["id"] in state["seen"]: continue
+        try: age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(it["time"].replace("Z", "+00:00"))).total_seconds() / 3600
+        except Exception: age = 0
+        if age > MAX_AGE_H or not it.get("image"):
+            state["seen"][it["id"]] = t0; continue
+        fresh.append(it)
+    if first:
+        for it in fresh[PER_RUN:]: state["seen"][it["id"]] = t0
+        fresh = fresh[:PER_RUN]; state["init"] = True
+    fresh.sort(key=lambda x: (not x.get("important"), x.get("group") not in ("emirate", "official")))
+    batch = fresh[:PER_RUN]
+    if not batch:
+        save("data/auto_state.json", state); print("nothing new"); return
+    res = classify(batch)
+    known = [toks(a.get("title")) for a in arts[-80:]] + [toks(q.get("title")) for q in queue["items"]]
+    jobs, plans, auto_n = [], [], 0
+    os.makedirs("images/auto", exist_ok=True)
+    for n, it in enumerate(batch):
+        state["seen"][it["id"]] = t0
+        o = res.get(n)
+        if not o or o["decision"] == "skip": continue
+        sk = re.sub(r"\W+", "-", (o.get("story") or "").lower()).strip("-")
+        if sk and sk in state["stories"]: continue
+        tk = toks(o["title"])
+        if any(k and tk and len(tk & k) / len(tk | k) > 0.5 for k in known): continue
+        dec = o["decision"]
+        if dec == "auto" and auto_n >= MAX_AUTO: dec = "review"
+        if dec == "auto": auto_n += 1
+        if sk: state["stories"][sk] = t0
+        known.append(tk)
+        aid = "a" + it["id"][:9]
+        date = now().strftime("%Y-%m-%d")
+        photo = f"images/auto/{date}-{aid}.jpg"
+        if not fetch_img(it["image"], photo): photo = ""
+        poster = f"images/auto/{date}-{aid}-poster.jpg"
+        jobs.append((o["headline"] or o["title"], o.get("location", ""), it["image"], poster))
+        plans.append((dec, it, o, aid, photo, poster))
+    done = set(render_many(jobs)) if jobs else set()
+    for dec, it, o, aid, photo, poster in plans:
+        art = {"id": aid, "title": o["title"], "headline": o["headline"], "summary": o["summary"],
+               "body": o["body"], "category": o["category"] if o["category"] in ("afghanistan", "world", "politics", "economy", "sports", "health", "tech") else "afghanistan",
+               "location": o.get("location", ""), "image": photo or it["image"], "poster": poster if poster in done else "",
+               "video": it.get("video", ""), "source_name": it["sourceName"], "source_url": it["url"],
+               "breaking": False, "important": bool(it.get("important")), "auto": True,
+               "published": kiso(), "updated": kiso(), "slug": f"{now().strftime('%Y-%m-%d')}-{aid}"}
+        if dec == "auto":
+            art["status"] = "published"; arts.append(art); print("AUTO", art["title"])
+        else:
+            art["status"] = "pending"; art["reason"] = o.get("reason", ""); art["queued"] = kiso()
+            queue["items"].insert(0, art); print("QUEUE", art["title"], "|", art["reason"])
+    queue["items"] = queue["items"][:120]
+    save("data/articles.json", arts_doc); save("data/queue.json", queue); save("data/auto_state.json", state)
+
+if __name__ == "__main__":
+    main()

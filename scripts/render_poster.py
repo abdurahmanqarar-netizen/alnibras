@@ -1,0 +1,40 @@
+"""Render an Al-Nibras poster with the studio's own poster page (headless Chromium)."""
+import base64, json, sys, time
+from playwright.sync_api import sync_playwright
+POSTER = "https://abdurahmanqarar-netizen.github.io/bodyatlas/nibras/poster/"
+
+def render_many(jobs):
+    """jobs: list of (headline, location, image_url, out_path). Returns list of ok paths."""
+    ok = []
+    with sync_playwright() as p:
+        b = p.chromium.launch(args=["--disable-web-security", "--disable-features=IsolateOrigins,site-per-process"])
+        ctx = b.new_context(viewport={"width": 1200, "height": 1400}, service_workers="block")
+        for headline, loc, img, out in jobs:
+            pg = ctx.new_page()
+            try:
+                pg.goto(POSTER, wait_until="domcontentloaded", timeout=60000)
+                h = {"ts": int(time.time() * 1000), "time": int(time.time() * 1000),
+                     "headline": headline, "location": loc, "imageUrl": img}
+                pg.evaluate("h => localStorage.setItem('nibras-handoff', JSON.stringify(h))", h)
+                pg.goto(POSTER + "?from=news", wait_until="networkidle", timeout=60000)
+                if img:
+                    try:
+                        pg.wait_for_function("() => { const n=document.getElementById('handoff-note'); return window.__x || (n && !n.hidden) || true }", timeout=3000)
+                    except Exception: pass
+                    pg.wait_for_timeout(4500)
+                else:
+                    pg.wait_for_timeout(1500)
+                data = pg.evaluate("() => document.getElementById('poster').toDataURL('image/jpeg', 0.9)")
+                note_hidden = pg.evaluate("() => { const n=document.getElementById('handoff-note'); return !n || n.hidden }")
+                if img and not note_hidden:
+                    print("poster: photo failed for", img[:120]); pg.close(); continue
+                open(out, "wb").write(base64.b64decode(data.split(",", 1)[1]))
+                ok.append(out)
+            except Exception as e:
+                print("poster error:", e)
+            pg.close()
+        b.close()
+    return ok
+
+if __name__ == "__main__":
+    print(render_many([(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "", "/tmp/test-poster.jpg")]))

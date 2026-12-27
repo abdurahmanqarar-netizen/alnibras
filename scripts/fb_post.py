@@ -43,7 +43,7 @@ for a in arts:
     if a.get("summary"): lines.append((loc + " – " if loc else "") + a["summary"])
     lines += ["", "📰 بشپړ خبر: " + link, "", " ".join(x for x in [HASH.get(a.get("category"), ""), "#النبراس", "#AlNibras"] if x)]
     msg = "\n".join(lines)
-    img = a.get("image") or ""
+    img = a.get("poster") or a.get("image") or ""
     if img and not img.startswith("http"): img = RAW + img.lstrip("/")
     if img:
         res = call(f"{PAGE}/photos", {"url": img, "caption": msg, "access_token": TOKEN})
