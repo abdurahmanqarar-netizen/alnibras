@@ -78,7 +78,7 @@ def main():
     if first:
         for it in fresh[PER_RUN:]: state["seen"][it["id"]] = t0
         fresh = fresh[:PER_RUN]; state["init"] = True
-    fresh.sort(key=lambda x: (bool(x.get("intl")) or x.get("group") == "media", not x.get("important"), x.get("group") not in ("emirate", "official")))
+    fresh.sort(key=lambda x: (bool(x.get("intl")), not x.get("important"), x.get("group") not in ("emirate", "official")))
     batch = fresh[:PER_RUN]
     if not batch:
         save("data/auto_state.json", state); print("nothing new"); return
