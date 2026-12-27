@@ -30,6 +30,8 @@ for a in arts + [q for q in queue["items"] if q.get("status") == "pending" and q
     if not img: continue
     cands.append({"title": a.get("title", ""), "summary": a.get("summary", ""), "location": a.get("location", ""),
                   "image": img, "video": a.get("video") or "", "pending": a.get("status") == "pending"})
+pub = [c for c in cands if not c["pending"]]
+if len(pub) >= 5: cands = pub  # prefer already-published (reviewed) news
 print(len(cands), "candidates")
 if len(cands) < 3:
     print("not enough news today"); sys.exit(0)
@@ -66,7 +68,7 @@ with sync_playwright() as pw:
     pg.goto(REEL, wait_until="domcontentloaded", timeout=60000)
     h = {"ts": int(dt.datetime.now().timestamp() * 1000), "items": items}
     pg.evaluate("h => localStorage.setItem('nibras-handoff', JSON.stringify(h))", h)
-    pg.goto(REEL + "?from=news", wait_until="networkidle", timeout=90000)
+    pg.goto(REEL + "?from=news", wait_until="load", timeout=90000)
     pg.wait_for_function("() => window.__reelReady === true", timeout=180000)
     pg.wait_for_timeout(2500)
     try: pg.evaluate("() => { var r=document.querySelector('#e-quality input[value=\"720\"]'); if(r){r.checked=true; r.dispatchEvent(new Event('change',{bubbles:true}));} }")
