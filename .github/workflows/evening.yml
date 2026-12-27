@@ -1,0 +1,32 @@
+name: Evening news reel
+on:
+  schedule:
+    - cron: "30 15 * * *"   # 20:00 Kabul
+  workflow_dispatch:
+    inputs:
+      force_review: { description: 'send to review queue instead of posting', default: '0' }
+      force: { description: 'run even if done today', default: '0' }
+permissions: { contents: write }
+concurrency: { group: facebook, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: pw-chromium-v1 }
+      - run: pip install -q playwright && python3 -m playwright install --with-deps chromium && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: PYTHONPATH=scripts python3 scripts/evening.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FORCE_REVIEW: ${{ github.event.inputs.force_review || '0' }}
+          FORCE: ${{ github.event.inputs.force || '0' }}
+      - name: Commit
+        run: |
+          git config user.name "al-nibras-bot"; git config user.email "bot@alnibras.dpdns.org"
+          git add -A data videos
+          git diff --cached --quiet || git commit -m "evening reel [auto] [site build]"
+          git pull --rebase -X theirs && git push

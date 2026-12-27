@@ -97,6 +97,9 @@ def main():
         tk = toks(o["title"])
         if any(k and tk and len(tk & k) / len(tk | k) > 0.35 for k in known): continue
         dec = o["decision"]
+        brk = bool(o.get("breaking")) and not o.get("anti") and it.get("group") in ("emirate", "official", "media", "intl") 
+        if brk: dec = "breaking"  # user 2026-12-27: urgent, accurate, not anti-IEA -> breaking poster, publish without asking
+        if dec == "auto" and o.get("anti"): dec = "review"
         if dec == "auto" and auto_n >= MAX_AUTO: dec = "review"
         if dec == "auto": auto_n += 1
         if sk: state["stories"][sk] = t0
@@ -106,7 +109,7 @@ def main():
         photo = f"images/auto/{date}-{aid}.jpg"
         if not fetch_img(it["image"], photo): photo = ""
         poster = f"images/auto/{date}-{aid}-poster.jpg"
-        jobs.append((o["headline"] or o["title"], o.get("location", ""), it["image"], poster))
+        jobs.append((o["headline"] or o["title"], o.get("location", ""), it["image"], poster, "breaking" if dec == "breaking" else None))
         plans.append((dec, it, o, aid, photo, poster))
     done = set(render_many(jobs)) if jobs else set()
     for dec, it, o, aid, photo, poster in plans:
@@ -114,9 +117,9 @@ def main():
                "body": o["body"], "category": o["category"] if o["category"] in ("afghanistan", "world", "politics", "economy", "sports", "health", "tech") else "afghanistan",
                "location": o.get("location", ""), "image": photo or it["image"], "poster": poster if poster in done else "",
                "video": it.get("video", ""), "source_name": it["sourceName"], "source_url": it["url"],
-               "breaking": False, "important": bool(it.get("important")), "auto": True,
+               "breaking": dec == "breaking", "important": bool(it.get("important")), "auto": True,
                "news_time": it.get("time", ""), "published": kiso(), "updated": kiso(), "slug": f"{now().strftime('%Y-%m-%d')}-{aid}"}
-        if dec == "auto":
+        if dec in ("auto", "breaking"):
             art["status"] = "published"; arts.append(art); print("AUTO", art["title"])
         else:
             art["status"] = "pending"; art["reason"] = o.get("reason", ""); art["queued"] = kiso()

@@ -7,9 +7,17 @@ def kiso(): return dt.datetime.now(KABUL).strftime("%Y-%m-%dT%H:%M:%S+04:30")
 q = json.load(open("data/queue.json", encoding="utf-8"))
 doc = json.load(open("data/articles.json", encoding="utf-8")); arts = doc["articles"]
 keep, jobs, pub = [], [], []
+import fbapi
 for it in q["items"]:
     st = it.get("status")
     if st == "rejected": continue
+    if it.get("type") == "reel":
+        if st != "approved": keep.append(it); continue
+        cap = (it.get("summary") or "د نن ورځې مهم خبرونه") + "\n\n🌐 https://alnibras.dpdns.org\n\n#النبراس #AlNibras #افغانستان"
+        r = fbapi.post_video(it["video"], it.get("title") or "د نن ورځې مهم خبرونه – النبراس", "🎬 " + cap)
+        if "error" in r: print("REEL FB FAILED", r["error"][:300]); it["status"] = "pending"; it["reason"] = "فیسبوک ته ونه لېږل شو، بیا هڅه وکړئ"; keep.append(it)
+        else: print("REEL POSTED", r.get("id"))
+        continue
     if st != "approved": keep.append(it); continue
     if it.get("rerender") or not it.get("poster"):
         p = it.get("poster") or f"images/auto/{it['slug']}-poster.jpg"

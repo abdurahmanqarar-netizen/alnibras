@@ -41,13 +41,14 @@ RULES = """تاسو د «النبراس نیوز» (افغان پښتو خبري
  - category: یو له afghanistan, world, politics, economy, sports, health, tech
  - story: د همدې پېښې لپاره لنډ انګلیسي کلیدي (3-5 کلمې) چې د یوې پېښې ګڼ خبرونه سره وپېژندل شي.
 4) اصطلاح: هېڅکله «طالبان/طالبانو/طالب» مه لیکئ؛ پر ځای یې «اسلامي امارت» (یا د امارت چارواکي/ځواکونه) ولیکئ. پخوانی حکومت «پخوانی اداره» وبولئ.
+6) breaking = true یوازې هغه وخت چې خبر همدا اوس پېښ شوی، عاجل او لوی وي (مهمه پېښه، لویه رسمي اعلامیه، ناڅاپي پېښه) او له باوري سرچینې وي (رسمي/امارتي سرچینې یا مشهورې رسنۍ)، نه اټکل یا افواه. anti = true که خبر د افغانستان یا اسلامي امارت خلاف وي (انتقاد، تور، منفي تبلیغ).
 5) لومړیتوب کورني (افغانستان) خبرونه دي. بهرني/نړیوال خبرونه یوازې هغه وساتئ چې له افغانستان سره مستقیم تړاو ولري یا په سیمه/نړۍ کې ډېر لوی خبر وي؛ نور ټول skip کړئ."""
 
 SCHEMA = {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
     "i": {"type": "INTEGER"}, "decision": {"type": "STRING", "enum": ["auto", "review", "skip"]},
     "reason": {"type": "STRING"}, "title": {"type": "STRING"}, "headline": {"type": "STRING"},
     "summary": {"type": "STRING"}, "body": {"type": "STRING"}, "location": {"type": "STRING"},
-    "category": {"type": "STRING"}, "story": {"type": "STRING"}, "dup": {"type": "BOOLEAN"}},
+    "category": {"type": "STRING"}, "story": {"type": "STRING"}, "dup": {"type": "BOOLEAN"}, "breaking": {"type": "BOOLEAN"}, "anti": {"type": "BOOLEAN"}},
     "required": ["i", "decision", "title", "headline", "summary", "body", "location", "category", "story"]}}
 
 def classify(items, recent=()):

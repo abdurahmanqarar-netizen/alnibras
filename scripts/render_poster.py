@@ -12,12 +12,14 @@ def render_many(jobs):
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--disable-web-security", "--disable-features=IsolateOrigins,site-per-process"])
         ctx = b.new_context(viewport={"width": 1200, "height": 1400}, service_workers="block")
-        for headline, loc, img, out in jobs:
+        for job in jobs:
+            headline, loc, img, out = job[:4]
+            tpl = job[4] if len(job) > 4 and job[4] else pick_template()
             pg = ctx.new_page()
             try:
                 pg.goto(POSTER, wait_until="domcontentloaded", timeout=60000)
                 h = {"ts": int(time.time() * 1000), "time": int(time.time() * 1000),
-                     "headline": headline, "location": loc, "imageUrl": img, "template": pick_template(),
+                     "headline": headline, "location": loc, "imageUrl": img, "template": tpl,
                      "hScale": (0.62 if len(headline.split()) > 18 else 0.7 if len(headline.split()) > 14 else 0.8 if len(headline.split()) > 10 else 0.92 if len(headline.split()) > 6 else 1)}
                 pg.evaluate("h => { localStorage.setItem('nibras-handoff', JSON.stringify(h)); var st={}; try{st=JSON.parse(localStorage.getItem('nibras-poster-settings')||'{}')||{}}catch(e){} st.logo='brand'; st.template=h.template; st.hScale=h.hScale; localStorage.setItem('nibras-poster-settings', JSON.stringify(st)); }", h)
                 pg.goto(POSTER + "?from=news", wait_until="networkidle", timeout=60000)
