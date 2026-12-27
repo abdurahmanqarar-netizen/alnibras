@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Auto pipeline: news.json -> AI classify -> poster -> publish (auto) or review queue."""
 import json, os, re, time, hashlib, datetime as dt, urllib.request
-from ai import classify, headlines
+from ai import classify, headlines, fix_terms
 from render_poster import render_many
 NEWS = "https://raw.githubusercontent.com/abdurahmanqarar-netizen/bodyatlas/main/nibras/data/news.json"
 KABUL = dt.timezone(dt.timedelta(hours=4, minutes=30))
@@ -78,7 +78,7 @@ def main():
     if first:
         for it in fresh[PER_RUN:]: state["seen"][it["id"]] = t0
         fresh = fresh[:PER_RUN]; state["init"] = True
-    fresh.sort(key=lambda x: (not x.get("important"), x.get("group") not in ("emirate", "official")))
+    fresh.sort(key=lambda x: (bool(x.get("intl")) or x.get("group") == "media", not x.get("important"), x.get("group") not in ("emirate", "official")))
     batch = fresh[:PER_RUN]
     if not batch:
         save("data/auto_state.json", state); print("nothing new"); return
@@ -91,6 +91,7 @@ def main():
         state["seen"][it["id"]] = t0
         o = res.get(n)
         if not o or o["decision"] == "skip" or o.get("dup"): continue
+        fix_terms(o)
         sk = re.sub(r"\W+", "-", (o.get("story") or "").lower()).strip("-")
         if sk and sk in state["stories"]: continue
         tk = toks(o["title"])
