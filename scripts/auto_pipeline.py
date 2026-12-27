@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Auto pipeline: news.json -> AI classify -> poster -> publish (auto) or review queue."""
 import json, os, re, time, hashlib, datetime as dt, urllib.request
-from ai import classify
+from ai import classify, headlines
 from render_poster import render_many
 NEWS = "https://raw.githubusercontent.com/abdurahmanqarar-netizen/bodyatlas/main/nibras/data/news.json"
 KABUL = dt.timezone(dt.timedelta(hours=4, minutes=30))
@@ -32,6 +32,13 @@ def fetch_img(url, out):
 
 def redo_pending():
     q = load("data/queue.json", {"items": []}); jobs = []
+    pend = [it for it in q["items"] if it.get("status") == "pending"]
+    try:
+        hl = headlines(pend)
+        for n, it in enumerate(pend):
+            if hl.get(n): it["headline"] = hl[n]
+    except Exception as e:
+        print("headline redo failed:", e)
     for it in q["items"]:
         if it.get("status") != "pending": continue
         img = it.get("image") or ""

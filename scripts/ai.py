@@ -34,7 +34,7 @@ RULES = """تاسو د «النبراس نیوز» (افغان پښتو خبري
 2) د review لپاره reason په پښتو کې په یوه لنډه جمله.
 3) خبر په روانه، معیاري پښتو بیا ولیکئ (کټ مټ ژباړه یا کاپي نه، خو حقایق، نومونه، شمېرې او نقل قولونه سم وساتئ؛ هېڅ شی مه زیاتوئ):
  - title: لنډ، روښانه سرلیک (تر ۱۲ کلمو).
- - headline: د پوسټر لپاره ډېر لنډ سرلیک (تر ۹ کلمو).
+ - headline: د پوسټر متن: د خبر لنډیز په یوه یا دوه بشپړو، روښانه جملو کې (۱۲ تر ۲۲ کلمې)، داسې چې یو څوک یوازې پوسټر وګوري او په خبر پوه شي — څوک، څه، چېرته/څومره. یوازې هغه حقایق ولیکئ چې په خبر کې دي (هېڅ شمېره، صفت یا جزیات له ځانه مه جوړوئ). یوازې یو ټکی یا مبهم سرلیک مه لیکئ.
  - summary: یوه یا دوه جملې.
  - body: ۲ تر ۴ پاراګرافه (پاراګرافونه د \\n\\n په واسطه جلا).
  - location: ځای (ښار یا هېواد) په پښتو، که معلوم نه وي خالي.
@@ -54,3 +54,13 @@ def classify(items):
         lines.append(f"### {n}\nسرچینه: {it['sourceName']} ({it['lang']})\nسرلیک: {it['title']}\nمتن: {it.get('text','')[:1400]}")
     out = gen(RULES + "\n\nخبرونه:\n\n" + "\n\n".join(lines) + "\n\nد هر خبر لپاره یو JSON شی ورکړئ، i د خبر شمېره ده.", SCHEMA)
     return {o["i"]: o for o in out if isinstance(o, dict) and "i" in o}
+
+
+HL_SCHEMA = {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {"i": {"type": "INTEGER"}, "headline": {"type": "STRING"}}, "required": ["i", "headline"]}}
+
+def headlines(items):
+    """Poster text for items that already have title/summary/body."""
+    rule = [l for l in RULES.splitlines() if l.strip().startswith("- headline")][0]
+    lines = [f"### {n}\nسرلیک: {it.get('title','')}\nلنډیز: {it.get('summary','')}\nمتن: {it.get('body','')[:900]}" for n, it in enumerate(items)]
+    out = gen("د دې خبرونو لپاره د پوسټر متن په پښتو ولیکئ. قاعده:" + rule + "\n\n" + "\n\n".join(lines), HL_SCHEMA)
+    return {o["i"]: o["headline"] for o in out if isinstance(o, dict)}
