@@ -23,6 +23,13 @@ def call(ep, data):
             return json.load(r)
     except urllib.error.HTTPError as e:
         return {"error": e.read().decode("utf-8", "replace")}
+# A long-lived USER token works too: swap it for the Page token at run time.
+try:
+    with urllib.request.urlopen(G + PAGE + "?fields=access_token&access_token=" + urllib.parse.quote(TOKEN), timeout=30) as r:
+        pt = json.load(r).get("access_token")
+        if pt: TOKEN = pt
+except Exception as e:
+    print("page token lookup skipped:", str(e)[:200])
 changed = False
 for a in arts:
     if a.get("status") != "published" or a.get("sample") or a.get("id") in posted:
