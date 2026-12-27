@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       max_auto: { description: 'max auto posts', default: '2' }
+      redo: { description: 'redo pending posters', default: '0' }
   push:
     branches: [main]
     paths: ["data/queue.json"]
@@ -39,6 +40,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NEWS_FILE: /tmp/nf/nibras/data/news.json
+          REDO_POSTERS: ${{ github.event.inputs.redo || '0' }}
           MAX_AUTO: ${{ github.event.inputs.max_auto || '2' }}
       - run: python3 scripts/build.py
       - run: python3 scripts/fb_post.py

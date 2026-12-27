@@ -30,7 +30,22 @@ def fetch_img(url, out):
     except Exception as e:
         print("img fail", url[:100], e); return False
 
+def redo_pending():
+    q = load("data/queue.json", {"items": []}); jobs = []
+    for it in q["items"]:
+        if it.get("status") != "pending": continue
+        img = it.get("image") or ""
+        if img and not img.startswith("http"): img = "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/" + img
+        p = it.get("poster") or f"images/auto/{it['slug']}-poster.jpg"
+        p = p.replace("-poster-l.jpg", "-poster.jpg").replace("-poster.jpg", "-poster-l.jpg")
+        jobs.append((it.get("headline") or it["title"], it.get("location", ""), img, p)); it["poster"] = p
+    ok = set(render_many(jobs))
+    for it in q["items"]:
+        if it.get("poster") and it["poster"] not in ok and it.get("status") == "pending" and not os.path.exists(it["poster"]): it["poster"] = ""
+    save("data/queue.json", q); print("redo", len(ok), "/", len(jobs))
+
 def main():
+    if os.environ.get("REDO_POSTERS") == "1": redo_pending()
     state = load("data/auto_state.json", {"seen": {}, "stories": {}})
     arts_doc = load("data/articles.json", {"articles": []}); arts = arts_doc["articles"]
     queue = load("data/queue.json", {"items": []})
@@ -91,7 +106,7 @@ def main():
                "location": o.get("location", ""), "image": photo or it["image"], "poster": poster if poster in done else "",
                "video": it.get("video", ""), "source_name": it["sourceName"], "source_url": it["url"],
                "breaking": False, "important": bool(it.get("important")), "auto": True,
-               "published": kiso(), "updated": kiso(), "slug": f"{now().strftime('%Y-%m-%d')}-{aid}"}
+               "news_time": it.get("time", ""), "published": kiso(), "updated": kiso(), "slug": f"{now().strftime('%Y-%m-%d')}-{aid}"}
         if dec == "auto":
             art["status"] = "published"; arts.append(art); print("AUTO", art["title"])
         else:

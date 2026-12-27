@@ -15,7 +15,7 @@ def render_many(jobs):
                 pg.goto(POSTER, wait_until="domcontentloaded", timeout=60000)
                 h = {"ts": int(time.time() * 1000), "time": int(time.time() * 1000),
                      "headline": headline, "location": loc, "imageUrl": img}
-                pg.evaluate("h => localStorage.setItem('nibras-handoff', JSON.stringify(h))", h)
+                pg.evaluate("h => { localStorage.setItem('nibras-handoff', JSON.stringify(h)); var st={}; try{st=JSON.parse(localStorage.getItem('nibras-poster-settings')||'{}')||{}}catch(e){} st.logo='brand'; localStorage.setItem('nibras-poster-settings', JSON.stringify(st)); }", h)
                 pg.goto(POSTER + "?from=news", wait_until="networkidle", timeout=60000)
                 if img:
                     try:
