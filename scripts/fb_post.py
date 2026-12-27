@@ -31,6 +31,15 @@ try:
 except Exception as e:
     print("page token lookup skipped:", str(e)[:200])
 changed = False
+resynced = False
+# re-sync captions of posts whose article was corrected after posting
+for a in arts:
+    if a.get("fb_resync") and posted.get(a.get("id")) and not str(posted[a["id"]]).startswith("skip"):
+        cap = "\n".join([a["title"], "", ((a.get("location") or "") + " – " if a.get("location") else "") + (a.get("summary") or ""), "",
+                         "📰 بشپړ خبر: " + f"{SITE}/a/{a['slug']}/", "", "#النبراس #AlNibras"])
+        r = call(str(posted[a["id"]]), {"message": cap, "access_token": TOKEN})
+        print("resync", a["id"], r if "error" not in r else r["error"][:300])
+        a.pop("fb_resync", None); changed = True; resynced = True
 for a in arts:
     if a.get("status") != "published" or a.get("sample") or a.get("id") in posted:
         continue
@@ -66,5 +75,9 @@ for a in arts:
     posted[a["id"]] = res.get("post_id") or res.get("id")
     changed = True
     print("posted", a["id"], posted[a["id"]])
+if resynced:
+    doc = json.load(open("data/articles.json", encoding="utf-8"))
+    for a in doc["articles"]: a.pop("fb_resync", None)
+    json.dump(doc, open("data/articles.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 if changed:
     json.dump(state, open("data/fb_posted.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
