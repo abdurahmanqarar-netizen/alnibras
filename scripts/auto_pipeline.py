@@ -34,7 +34,11 @@ def main():
     state = load("data/auto_state.json", {"seen": {}, "stories": {}})
     arts_doc = load("data/articles.json", {"articles": []}); arts = arts_doc["articles"]
     queue = load("data/queue.json", {"items": []})
-    news = json.load(urllib.request.urlopen(urllib.request.Request(NEWS, headers=UA), timeout=60))["items"]
+    nf = os.environ.get("NEWS_FILE")
+    if nf and os.path.exists(nf):
+        news = json.load(open(nf, encoding="utf-8"))["items"]
+    else:
+        news = json.load(urllib.request.urlopen(urllib.request.Request(NEWS, headers=UA), timeout=60))["items"]
     t0 = time.time()
     # forget old memory
     cut = t0 - 3 * 86400
