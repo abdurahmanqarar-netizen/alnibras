@@ -27,7 +27,7 @@ def call(ep, data):
 try:
     with urllib.request.urlopen(G + PAGE + "?fields=access_token&access_token=" + urllib.parse.quote(TOKEN), timeout=30) as r:
         pt = json.load(r).get("access_token")
-        if pt: TOKEN = pt
+        if pt: TOKEN = pt; print("page token OK")
 except Exception as e:
     print("page token lookup skipped:", str(e)[:200])
 changed = False
