@@ -1,7 +1,10 @@
 """Render an Al-Nibras poster with the studio's own poster page (headless Chromium)."""
-import base64, json, sys, time
+import base64, json, os, random, sys, time
 from playwright.sync_api import sync_playwright
 POSTER = "https://abdurahmanqarar-netizen.github.io/bodyatlas/nibras/poster/"
+# user 2026-12-27: use the «نیم پینل» (half) template most of the time
+def pick_template():
+    return "half" if random.random() < float(os.environ.get("HALF_SHARE", "0.75")) else "classic"
 
 def render_many(jobs):
     """jobs: list of (headline, location, image_url, out_path). Returns list of ok paths."""
@@ -14,8 +17,8 @@ def render_many(jobs):
             try:
                 pg.goto(POSTER, wait_until="domcontentloaded", timeout=60000)
                 h = {"ts": int(time.time() * 1000), "time": int(time.time() * 1000),
-                     "headline": headline, "location": loc, "imageUrl": img}
-                pg.evaluate("h => { localStorage.setItem('nibras-handoff', JSON.stringify(h)); var st={}; try{st=JSON.parse(localStorage.getItem('nibras-poster-settings')||'{}')||{}}catch(e){} st.logo='brand'; localStorage.setItem('nibras-poster-settings', JSON.stringify(st)); }", h)
+                     "headline": headline, "location": loc, "imageUrl": img, "template": pick_template()}
+                pg.evaluate("h => { localStorage.setItem('nibras-handoff', JSON.stringify(h)); var st={}; try{st=JSON.parse(localStorage.getItem('nibras-poster-settings')||'{}')||{}}catch(e){} st.logo='brand'; st.template=h.template; localStorage.setItem('nibras-poster-settings', JSON.stringify(st)); }", h)
                 pg.goto(POSTER + "?from=news", wait_until="networkidle", timeout=60000)
                 if img:
                     try:
