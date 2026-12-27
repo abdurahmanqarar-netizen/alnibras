@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Post newly published Al-Nibras articles to the Facebook Page (Graph API)."""
+import json, os, sys, urllib.request, urllib.parse
+TOKEN = os.environ.get("FB_PAGE_TOKEN", "").strip()
+PAGE = os.environ.get("FB_PAGE_ID", "").strip()
+SITE = "https://alnibras.dpdns.org"
+RAW = "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/"
+G = "https://graph.facebook.com/v21.0/"
+if not TOKEN or not PAGE:
+    print("FB secrets missing; skipping"); sys.exit(0)
+arts = json.load(open("data/articles.json", encoding="utf-8")).get("articles", [])
+try:
+    state = json.load(open("data/fb_posted.json", encoding="utf-8"))
+except Exception:
+    state = {"posted": {}}
+posted = state.setdefault("posted", {})
+HASH = {"afghanistan": "#افغانستان", "world": "#نړۍ", "politics": "#سیاست", "economy": "#اقتصاد",
+        "sports": "#ورزش", "health": "#روغتیا", "tech": "#ټکنالوژي", "video": "#وېډیو"}
+def call(ep, data):
+    req = urllib.request.Request(G + ep, data=urllib.parse.urlencode(data).encode())
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        return {"error": e.read().decode("utf-8", "replace")}
+changed = False
+for a in arts:
+    if a.get("status") != "published" or a.get("sample") or a.get("id") in posted:
+        continue
+    link = f"{SITE}/a/{a['slug']}/"
+    lines = []
+    if a.get("breaking"): lines.append("🔴 تازه خبر")
+    loc = (a.get("location") or "").strip()
+    lines.append(a["title"])
+    if a.get("summary"): lines.append("")
+    if a.get("summary"): lines.append((loc + " – " if loc else "") + a["summary"])
+    lines += ["", "📰 بشپړ خبر: " + link, "", " ".join(x for x in [HASH.get(a.get("category"), ""), "#النبراس", "#AlNibras"] if x)]
+    msg = "\n".join(lines)
+    img = a.get("image") or ""
+    if img and not img.startswith("http"): img = RAW + img.lstrip("/")
+    if img:
+        res = call(f"{PAGE}/photos", {"url": img, "caption": msg, "access_token": TOKEN})
+        if "error" in res:
+            print("photo failed, trying link post:", res["error"][:300])
+            res = call(f"{PAGE}/feed", {"message": msg, "link": link, "access_token": TOKEN})
+    else:
+        res = call(f"{PAGE}/feed", {"message": msg, "link": link, "access_token": TOKEN})
+    if "error" in res:
+        print("FAILED", a["id"], res["error"][:500]); continue
+    posted[a["id"]] = res.get("post_id") or res.get("id")
+    changed = True
+    print("posted", a["id"], posted[a["id"]])
+if changed:
+    json.dump(state, open("data/fb_posted.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
