@@ -17,8 +17,9 @@ def render_many(jobs):
             try:
                 pg.goto(POSTER, wait_until="domcontentloaded", timeout=60000)
                 h = {"ts": int(time.time() * 1000), "time": int(time.time() * 1000),
-                     "headline": headline, "location": loc, "imageUrl": img, "template": pick_template()}
-                pg.evaluate("h => { localStorage.setItem('nibras-handoff', JSON.stringify(h)); var st={}; try{st=JSON.parse(localStorage.getItem('nibras-poster-settings')||'{}')||{}}catch(e){} st.logo='brand'; st.template=h.template; localStorage.setItem('nibras-poster-settings', JSON.stringify(st)); }", h)
+                     "headline": headline, "location": loc, "imageUrl": img, "template": pick_template(),
+                     "hScale": (0.62 if len(headline.split()) > 18 else 0.7 if len(headline.split()) > 14 else 0.8 if len(headline.split()) > 10 else 0.92 if len(headline.split()) > 6 else 1)}
+                pg.evaluate("h => { localStorage.setItem('nibras-handoff', JSON.stringify(h)); var st={}; try{st=JSON.parse(localStorage.getItem('nibras-poster-settings')||'{}')||{}}catch(e){} st.logo='brand'; st.template=h.template; st.hScale=h.hScale; localStorage.setItem('nibras-poster-settings', JSON.stringify(st)); }", h)
                 pg.goto(POSTER + "?from=news", wait_until="networkidle", timeout=60000)
                 if img:
                     try:
