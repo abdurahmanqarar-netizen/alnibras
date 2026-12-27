@@ -1,6 +1,46 @@
 {
  "items": [
   {
+   "id": "reel-2026-12-27",
+   "type": "reel",
+   "slug": "reel-2026-12-27",
+   "status": "pending",
+   "title": "د نن ورځې مهم خبرونه – النبراس",
+   "summary": "د نن ورځې مهم کورني خبرونه لکه ترافیکي پېښې، او د کابل ښاروالۍ پروژې دلته ولولئ.",
+   "video": "videos/daily/2026-12-27.mp4",
+   "items": [
+    {
+     "headline": "د هرات-اسلام‌کلا پر لویه لار د یوه ټکر له امله شپږ کسان مړه شول.",
+     "location": "هرات",
+     "imageUrl": "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/images/auto/2026-12-27-a74d48073f.jpg",
+     "videoUrl": ""
+    },
+    {
+     "headline": "د کابل ښاروالۍ په وینا د بره‌کي څلورلارې د زیرګذر چارې بشپړېږي.",
+     "location": "کابل",
+     "imageUrl": "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/images/auto/2026-12-27-a9c9e890b3.jpg",
+     "videoUrl": ""
+    },
+    {
+     "headline": "د سمنګان امنیه قوماندانۍ په رباتک کوتل کې د یوه ۵۸۰ موټر د سوځېدو خبر ورکړ.",
+     "location": "سمنګان",
+     "imageUrl": "https://cdn5.telesco.pe/file/h0ln_Rg0sNSaQf_XTbPvt3cdbyaD0ovMSUgNJuK5I-niyIZd9LWbFKbl3rd354B58RIq_uz-g4pxbjm2LEOkmJ_DsLbN1r4RJBV0HfUzWudo0LQKB5zXuUEko5fd_2iiMfH5R3hF3Mi5RCLSbMfQFyFVAvVdJtaFOXpebmbJAnqDu-cgT8dh3MGWEcFQlgPnOrMKVJpIxAPlxb3qqxStiH1w34IRystHfGJst-lOwk2oVP8TqB_rCxsrj_GMjDm1j-XCjf65A1GeHvc5LjX38t8N2MSnXslTKFxlTbOFAPwjIphqnUeEjMlmytdwwKbmey7fgZ9EiyKkuDkKRRwUNw",
+     "videoUrl": "https://cdn5.telesco.pe/file/917105cb3f.mp4?token=EU8qIJDaJVflMiWnPx7dXl_hP7KisKtmkeMgIuwbNVb0ifksYoOonLbbCtJSYbTl5HDE9oebzPHOMARobqiSHJh8bKa5hrPaTIDD3MMXXt9TCyIY-scxHAa780QMX11KEknJst8YBC_XGi4H8Z-wvH36ntIdSqMKcWolrTvdzpXsYcEXvzGOM7-cXA-R-RcOYFS9-uOOq1I-DznRgnliAC8LB_XfaUpOst0EvAA3By_CBJ3WsBZ17rz6M-6teTfjIe8oeQjjuCj0Pd67GESro1PaJYz6SfBooO8Fc_iMkxqsL29-86Q98ScCBRhir3cb7fW84rRHpXM2w_4YTgOeKg"
+    },
+    {
+     "headline": "د خوست او بادغیس په ولایتونو کې په سلګونو جهادي او تاریخي اثار خوندي شول.",
+     "location": "خوست",
+     "imageUrl": "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/images/auto/2026-12-27-a2faef5a9b.jpg",
+     "videoUrl": ""
+    }
+   ],
+   "reason": "دا چې په ټاکل شویو خبرونو کې ترافیکي پېښې او مرګ‌ژوبله شته، نو د پوليټیکل ساحه فالس ټاکل شوې ده.",
+   "queued": "2026-12-27T17:26:56+04:30",
+   "news_time": "2026-12-27T17:26:56+04:30",
+   "image": "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/images/auto/2026-12-27-a74d48073f.jpg",
+   "category": "video"
+  },
+  {
    "id": "ab5110af00",
    "title": "د لبنان په بقاع کې د اسراییلي برید له امله دوه تنه ټپیان شول",
    "headline": "د لبنان په بقاع سیمه کې د اسراییلي برید په پایله کې د مدني دفاع دوه تنه کارکوونکي ټپیان شول.",
