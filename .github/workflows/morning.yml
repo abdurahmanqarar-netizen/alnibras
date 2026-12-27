@@ -1,0 +1,29 @@
+name: Morning posts (date, weather, rates)
+on:
+  schedule:
+    - cron: "25 2 * * *"   # 06:55 Kabul
+  workflow_dispatch:
+    inputs:
+      no_post: { description: 'render only, do not post', default: '0' }
+permissions: { contents: write }
+concurrency: { group: facebook, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: pw-chromium-v1 }
+      - run: pip install -q playwright && python3 -m playwright install --with-deps chromium
+      - run: python3 scripts/morning.py
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          NO_POST: ${{ github.event.inputs.no_post || '0' }}
+      - name: Commit
+        run: |
+          git config user.name "al-nibras-bot"; git config user.email "bot@alnibras.dpdns.org"
+          git add -A data images
+          git diff --cached --quiet || git commit -m "morning posts [auto] [site build]"
+          git pull --rebase -X theirs && git push
