@@ -26,9 +26,9 @@ jobs:
         run: |
           mkdir -p /tmp/nf/nibras/data /tmp/nf/scripts; cd /tmp/nf
           B=https://raw.githubusercontent.com/abdurahmanqarar-netizen/bodyatlas/main
-          curl -sfL $B/scripts/news_fetch.py -o scripts/news_fetch.py
-          curl -sfL $B/nibras/data/sources.json -o nibras/data/sources.json
-          curl -sfL $B/nibras/data/news.json -o nibras/data/news.json || true
+          curl -sfL --retry 4 --retry-all-errors $B/scripts/news_fetch.py -o scripts/news_fetch.py
+          curl -sfL --retry 4 --retry-all-errors $B/nibras/data/sources.json -o nibras/data/sources.json
+          curl -sfL --retry 4 --retry-all-errors $B/nibras/data/news.json -o nibras/data/news.json || true
           timeout 280 python3 scripts/news_fetch.py | head -1 || true
       - name: Review decisions
         if: github.event_name == 'push'
