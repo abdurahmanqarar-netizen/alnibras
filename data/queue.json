@@ -1,6 +1,40 @@
 {
  "items": [
   {
+   "id": "reel-2026-12-29",
+   "type": "reel",
+   "slug": "reel-2026-12-29",
+   "status": "pending",
+   "title": "د نن ورځې مهم خبرونه – النبراس",
+   "summary": "ننني مهم کورني او اقتصادي خبرونه د النبراس نیوز په ماښامي ریل کې ولولئ.",
+   "video": "videos/daily/2026-12-29.mp4",
+   "items": [
+    {
+     "headline": "د برېښنا شرکت رئیس د نېمروز له والي سره په دغه ولایت کې د برېښنا شبکو پراختیا په اړه وکتل.",
+     "location": "نیمروز",
+     "imageUrl": "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/images/auto/2026-12-29-a57ce17dec.jpg",
+     "videoUrl": ""
+    },
+    {
+     "headline": "د احصایې او معلوماتو ادارې د بهرنیو سیلانیانو او کارکوونکو د تګ راتګ شمېرې خپرې کړې دي.",
+     "location": "کابل",
+     "imageUrl": "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/images/auto/2026-12-29-a2d6b6f27f.jpg",
+     "videoUrl": "https://cdn5.telesco.pe/file/4ccd527229.mp4?token=IvONTVldoJ8K45VcU8vuC33jm6OlnQuo3YEbLR7kPBPnn48-XDyFFctRvqDuPljtW2I5cZbw8MOCNTAuPZ-ze-G7Dbg1-pkOfQUe5cnuCuKtOKi8OnqJPr2imLNDhyvRGgWfpNxa2Z88DkHVG2MqVP0Wge8pjvNKfwZXEh9reuS5eVm9--FSiDsVJ-5IteB7zKJsTE5VygoZY0-bpS-ggur5uanOusD1g_2rdO8VigITU_DsGDDgc139QPHXhgWVL1Y4vCxhxM_XxXga4grcBFHcOLmVlSBlC_nLJH38dvLO6p8tiKkCguyZdmG_N0oVfN_dV7aatRpZ3AeZf7izJpT_OSCP0R8Ih1HajZtMrdTjmNp2BtJPB0Z80OaVZPMkjTnrWiM_68qC1UZ-Op_4wrpjByJUHamiEYda7RrtjimaN8n-Ff5npsj_dBNWLqb7VrNozShJ1k1X9vUnI_yiVIiH2si4uXMxVj3oOg-lCWDJpzTx9jAja0mQPwBrNui5jx6pXS1orcJzMOCJLmQ1kHxGkCO7I0bnYQHF2iIc-XmAQTpJUrpAKogiiu2qWWytzvsjXRdDXn6QX94onY6G6IlXt3ujsC4Eae4_6wxGBkNS1P5YPLOFR1qU626bOgp2CNkLpkpLrWjEbEv81IuXUQuE6gYuOCzCYnllIv2QxJg"
+    },
+    {
+     "headline": "د مالیې وزارت وویل چې په تېرو نهو میاشتو کې نږدې پنځه زره ټنه د پسونو غوښه صادره شوې ده.",
+     "location": "کابل",
+     "imageUrl": "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/images/auto/2026-12-29-afa5718851.jpg",
+     "videoUrl": "https://cdn5.telesco.pe/file/3f257f37d1.mp4?token=q80tr31StLwz54hkrJGSwdjhR9FpyLbNBWaXizJLlu5C2a-bqb0vhUn9vSrw2gEDFFPtuSsm-H1buhoVlbmQp69PcwTjLb8KrtBI2krBhcwJY_uE59zkefD7u947UdfpUO0r0c0cERMUOZ1-BTw28ir45g487SO-B-e4C2-Y8Pv7qtZZ-vjABgsF1-sK9ikKEtD4hZqaBzOytZhVa1jdO5sEBeA1srcwWeBRau5VsyT1FLEW9QYVyjACTyblcWtRZDllVhsVq_XYdxYB4LBx9JAH3dZmNLooYVGFxF6Ab08eB0-KXAV2kNxqfcmipBurpLLCuMtmSqpoqe1mJ9812Kj7TUTUWYGHPeFvvBYyYOyTsfYAFVns4nrWK2AvlS21hMpRfNaacyxeqs-UkWGcWMEGvKYN3Hj-3pWLGlwFsBqbdJNLp7musjkou55YBxe6wrWabGC4tFBMPvXoghlp7tXjG1zR15IghKmXi9AIW5lcQsfymDe8_AlFOCPOgZhqds1cJ1qcJjgUGe7rZXSNi7j9Ny4U-N_uj8PxOHoDQArWOFIY4hFafIIkuwFjKA_AityF3Jyt2TrDfdMSSr-DSq3PIj5EHTQhZyx-zZj8LbXpXX9OWiaqjTn1yNd56A0cvh5fdhNzmwW4psFx2Legzi5a22eLGHYS_p1DWGU8hh4"
+    }
+   ],
+   "reason": "خبرونه کورني او اقتصادي دي او کوم سیاسي او حساس مسایل په کې نشته.",
+   "queued": "2026-12-29T04:45:42+04:30",
+   "news_time": "2026-12-29T04:45:42+04:30",
+   "image": "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/images/auto/2026-12-29-a57ce17dec.jpg",
+   "category": "video"
+  },
+  {
    "id": "ae5bd80f0a",
    "title": "په ایران کې د ۳۰ افغان کډوالو د اعدامېدو راپور ورکړ شوی",
    "headline": "یوې حقوق بشري ادارې راپور ورکړی چې په روان میلادي کال کې په ایران کې ۳۰ افغان کډوال اعدام شوي دي.",
