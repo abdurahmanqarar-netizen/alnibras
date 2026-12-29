@@ -146,7 +146,7 @@ def main():
         photo = get_clean_photo(it, news, photo)  # user rule: never another outlet's poster/logo
         poster = f"images/auto/{date}-{aid}-poster.jpg"
         purl = ("data:image/jpeg;base64," + base64.b64encode(open(photo, "rb").read()).decode()) if photo else ""
-        jobs.append((o["headline"] or o["title"], o.get("location", ""), purl, poster, "breaking" if dec == "breaking" else None))
+        jobs.append((o["headline"] or o["title"], o.get("location", ""), purl, poster, "breaking" if dec == "breaking" else None, it.get("time", "")))
         plans.append((dec, it, o, aid, photo, poster))
     done = set(render_many(jobs)) if jobs else set()
     for dec, it, o, aid, photo, poster in plans:
