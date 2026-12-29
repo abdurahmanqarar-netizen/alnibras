@@ -74,6 +74,9 @@ def post_photo(path, caption):
 for kind, title in todo:
     if kind not in paths: continue
     cap = f"{title}\n\n🌐 {SITE}\n\n#النبراس #AlNibras #افغانستان"
+    import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import fbapi
+    if fbapi.already_on_page(title, since_hours=14, tok=TOKEN):
+        done[kind] = "dup-skip"; print("already posted today, skip", kind); continue
     res = post_photo(paths[kind], cap)
     if "error" in res:
         print("FAILED", kind, res["error"][:400]); continue

@@ -94,7 +94,10 @@ if political or os.environ.get("FORCE_REVIEW") == "1":
     json.dump(queue, open("data/queue.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     done["reel"] = "queued"; print("REEL QUEUED")
 else:
-    r = fbapi.post_video(out, title, desc)
+    if fbapi.already_on_page(caption[:60], since_hours=20):
+        r = {"id": "dup-skip"}; print("reel already on page, skip")
+    else:
+        r = fbapi.post_video(out, title, desc)
     if "error" in r: print("FB video failed", r["error"][:400]); done["reel"] = "failed"
     else: done["reel"] = r.get("id"); print("REEL POSTED", r.get("id"))
 json.dump(state, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

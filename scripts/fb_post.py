@@ -52,6 +52,11 @@ for a in arts:
     if a.get("summary"): lines.append((loc + " – " if loc else "") + a["summary"])
     lines += ["", "📰 بشپړ خبر: " + link, "", " ".join(x for x in [HASH.get(a.get("category"), ""), "#النبراس", "#AlNibras"] if x)]
     msg = "\n".join(lines)
+    import fbapi
+    fbapi._tok = TOKEN
+    # never post the same story twice: check the page itself (state file can lag behind)
+    if fbapi.already_on_page(a["title"]) or fbapi.already_on_page(link):
+        posted[a["id"]] = "dup-skip"; changed = True; print("already on page, skip", a["id"]); continue
     img = a.get("poster") or a.get("image") or ""
     local = img if img and not img.startswith("http") and os.path.exists(img) else ""
     if img and not img.startswith("http"): img = RAW + img.lstrip("/")
@@ -60,7 +65,12 @@ for a in arts:
         import fbapi
         fbapi._tok = TOKEN
         res = fbapi.post_photo(local, msg)
-        if "error" in res: print("upload failed:", res["error"][:300]); res = None
+        if "error" in res:
+            print("upload failed:", res["error"][:300]); res = None
+            # an upload can time out yet still land: re-check the page before any fallback
+            import time; time.sleep(8); fbapi.refresh_recent()
+            if fbapi.already_on_page(a["title"]):
+                posted[a["id"]] = "posted-unconfirmed"; changed = True; print("landed anyway, skip fallback", a["id"]); continue
     if res is not None:
         pass
     elif img:
@@ -73,6 +83,7 @@ for a in arts:
     if "error" in res:
         print("FAILED", a["id"], res["error"][:500]); continue
     posted[a["id"]] = res.get("post_id") or res.get("id")
+    fbapi.remember(msg)
     changed = True
     print("posted", a["id"], posted[a["id"]])
 if resynced:

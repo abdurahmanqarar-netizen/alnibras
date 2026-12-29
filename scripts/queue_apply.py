@@ -14,6 +14,8 @@ for it in q["items"]:
     if it.get("type") == "reel":
         if st != "approved": keep.append(it); continue
         cap = (it.get("summary") or "د نن ورځې مهم خبرونه") + "\n\n🌐 https://alnibras.dpdns.org\n\n#النبراس #AlNibras #افغانستان"
+        if fbapi.already_on_page((it.get("summary") or "")[:60], since_hours=48):
+            print("reel already on page, skip"); continue
         r = fbapi.post_video(it["video"], it.get("title") or "د نن ورځې مهم خبرونه – النبراس", "🎬 " + cap)
         if "error" in r: print("REEL FB FAILED", r["error"][:300]); it["status"] = "pending"; it["reason"] = "فیسبوک ته ونه لېږل شو، بیا هڅه وکړئ"; keep.append(it)
         else: print("REEL POSTED", r.get("id"))
