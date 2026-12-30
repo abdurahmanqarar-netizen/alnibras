@@ -1683,11 +1683,16 @@
   "6810cf346ccc617e": 1798610128.9178543,
   "f4e1602b3fccba03": 1798610128.9178543,
   "034c395679aba6ce": 1798610128.9178543,
-  "28fa28c119318888": 1798610128.9178543
+  "28fa28c119318888": 1798610128.9178543,
+  "2bb7594a986422f7": 1798627405.9638712,
+  "7f2422e7ed87820c": 1798627405.9638712,
+  "c8fbba146fb77050": 1798627405.9638712,
+  "2601b3b00971d0a6": 1798627405.9638712,
+  "59b2f13ef79819cd": 1798627405.9638712
  },
  "stories": {
   "tourism-companies-meeting-abul": 1798544277.0779648,
-  "balkh-islamic-civilization-conference": 1798544277.0779648,
+  "balkh-islamic-civilization-conference": 1798627405.9638712,
   "ruzgan-greenhouses-construction": 1798544277.0779648,
   "bgh-media-status-haqqani": 1798544277.0779648,
   "badakhshan-hospitals-construction": 1798544277.0779648,
@@ -1708,7 +1713,10 @@
   "herat-iranian-investment": 1798610128.9178543,
   "cuba-us-attack-russia": 1798610128.9178543,
   "cuba-un-security-council": 1798610128.9178543,
-  "pakistan-afghanistan-politics": 1798610128.9178543
+  "pakistan-afghanistan-politics": 1798610128.9178543,
+  "afghan-russia-transport-cooperation": 1798627405.9638712,
+  "afghan-iran-mining-cooperation": 1798627405.9638712,
+  "meat-export-to-qatar": 1798627405.9638712
  },
  "init": true
 }
