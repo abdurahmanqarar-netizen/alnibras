@@ -47,7 +47,8 @@ def get_clean_photo(it, news, out):
     from another source, else ''."""
     tk = toks(it["title"] + " " + (it.get("text") or "")[:200])
     cands = [it] + sorted([x for x in news if x is not it and x.get("image") and x["image"] != it["image"]
-                           and len(tk & toks(x["title"] + " " + (x.get("text") or "")[:200])) / max(1, len(tk | toks(x["title"]))) > 0.25],
+                           and len(tk & toks(x["title"] + " " + (x.get("text") or "")[:200])) >= 5
+                           and len(tk & toks(x["title"] + " " + (x.get("text") or "")[:200])) / max(1, len(tk | toks(x["title"] + " " + (x.get("text") or "")[:200]))) > 0.4],
                           key=lambda x: -len(tk & toks(x["title"])))[:2]
     raw = out.replace(".jpg", "-src.jpg"); first = None
     for c in cands:
