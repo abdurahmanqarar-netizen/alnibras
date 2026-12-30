@@ -15,7 +15,7 @@ def detect(jpeg_bytes):
         {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(jpeg_bytes).decode()}}, {"text": PROMPT}]}],
         "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
     for m in MODELS:
-        for attempt in range(2):
+        for attempt in range(3):
             try:
                 url = BASE + m + ":generateContent" + (("?key=" + KEY) if KEY else "")
                 req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
@@ -25,7 +25,7 @@ def detect(jpeg_bytes):
                 if isinstance(out, dict): out = out.get("items") or out.get("boxes") or []
                 return [o["box_2d"] for o in out if isinstance(o, dict) and isinstance(o.get("box_2d"), list) and len(o["box_2d"]) == 4]
             except Exception as e:
-                print("vision", m, str(e)[:120]); time.sleep(2)
+                print("vision", m, str(e)[:120]); time.sleep(4 + 4 * attempt)
     return None
 
 def best_rect(marks, pad=12):

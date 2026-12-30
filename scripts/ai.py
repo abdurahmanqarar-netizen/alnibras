@@ -39,6 +39,7 @@ RULES = """تاسو د «النبراس نیوز» (افغان پښتو خبري
  - body: ۲ تر ۴ پاراګرافه (پاراګرافونه د \\n\\n په واسطه جلا).
  - location: ځای (ښار یا هېواد) په پښتو، که معلوم نه وي خالي.
  - category: یو له afghanistan, world, politics, economy, sports, health, tech
+ - img_query: د دې خبر د یو اړوند پاک عکس د لټون لپاره ۲ تر ۴ انګلیسي کلمې (لکه "Kabul city", "Afghanistan wheat harvest", "Gaza ruins").
  - story: د همدې پېښې لپاره لنډ انګلیسي کلیدي (3-5 کلمې) چې د یوې پېښې ګڼ خبرونه سره وپېژندل شي.
 4) اصطلاح: هېڅکله «طالبان/طالبانو/طالب» مه لیکئ؛ پر ځای یې «اسلامي امارت» (یا د امارت چارواکي/ځواکونه) ولیکئ. پخوانی حکومت «پخوانی اداره» وبولئ. د اسلامي امارت مشرانو او مسؤلینو ته «سرپرست» مه کاروئ (لکه «د بهرنیو چارو وزیر امیرخان متقي»، نه «سرپرست وزیر»).
 8) درناوی: هر نوم په درناوي ولیکئ (د علماوو، مشرانو او چارواکو له مناسب لقب سره لکه مولوي، شیخ، الحاج، ښاغلی؛ سپک یا بې لقبه نومونه مه لیکئ). د اسلامي امارت رهبر هر ځل په همدې بشپړ لقب ولیکئ: «شیخ الاسلام هبت الله اخندزاده» (د امیرالمؤمنین، ملا یا مولوي پر ځای).
@@ -50,7 +51,7 @@ SCHEMA = {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
     "i": {"type": "INTEGER"}, "decision": {"type": "STRING", "enum": ["auto", "review", "skip"]},
     "reason": {"type": "STRING"}, "title": {"type": "STRING"}, "headline": {"type": "STRING"},
     "summary": {"type": "STRING"}, "body": {"type": "STRING"}, "location": {"type": "STRING"},
-    "category": {"type": "STRING"}, "story": {"type": "STRING"}, "dup": {"type": "BOOLEAN"}, "breaking": {"type": "BOOLEAN"}, "anti": {"type": "BOOLEAN"}},
+    "category": {"type": "STRING"}, "story": {"type": "STRING"}, "dup": {"type": "BOOLEAN"}, "breaking": {"type": "BOOLEAN"}, "anti": {"type": "BOOLEAN"}, "img_query": {"type": "STRING"}},
     "required": ["i", "decision", "title", "headline", "summary", "body", "location", "category", "story"]}}
 
 def classify(items, recent=()):

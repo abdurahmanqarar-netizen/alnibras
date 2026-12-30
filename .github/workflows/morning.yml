@@ -1,7 +1,10 @@
 name: Morning posts (date, weather, rates)
 on:
   schedule:
-    - cron: "25 2 * * *"   # 06:55 Kabul
+    - cron: "30 1 * * *"   # 06:00 Kabul (user 2026-12-30)
+    - cron: "40 1 * * *"   # backups: GitHub often skips/delays; morning.py posts once per day
+    - cron: "55 1 * * *"
+    - cron: "15 2 * * *"
   workflow_dispatch:
     inputs:
       no_post: { description: 'render only, do not post', default: '0' }

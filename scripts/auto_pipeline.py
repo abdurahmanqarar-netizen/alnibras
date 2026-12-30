@@ -7,9 +7,19 @@ from cleanimg import clean as clean_img
 import base64
 NEWS = "https://raw.githubusercontent.com/abdurahmanqarar-netizen/bodyatlas/main/nibras/data/news.json"
 KABUL = dt.timezone(dt.timedelta(hours=4, minutes=30))
-MAX_AGE_H = float(os.environ.get("MAX_AGE_H", "4"))
+MAX_AGE_H = float(os.environ.get("MAX_AGE_H", "6"))
 PER_RUN = 12
 MAX_AUTO = int(os.environ.get("MAX_AUTO", "2"))
+DAILY_AUTO = int(os.environ.get("DAILY_AUTO", "5"))  # user 2026-12-30: at least 5 posts a day on their own, domestic or world
+
+def quota_now(arts):
+    """How many more auto posts this run may publish so the day reaches DAILY_AUTO, spread 06:00-22:00 Kabul."""
+    t = now(); today = t.strftime("%Y-%m-%d")
+    done = sum(1 for a in arts if a.get("auto") and not a.get("breaking") and (a.get("published") or "").startswith(today))
+    h = t.hour + t.minute / 60
+    if h < 6: target = 0
+    else: target = min(DAILY_AUTO, int((h - 6) / 16 * DAILY_AUTO) + 1)
+    return max(0, target - done), done
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
 
 def load(p, d):
@@ -22,9 +32,9 @@ def toks(t):
     t = re.sub(r"[\u064B-\u065F\u0670]", "", (t or "").lower()); t = re.sub(r"[^\w\s]", " ", t)
     return {w for w in t.split() if len(w) > 2}
 
-def fetch_img(url, out):
+def fetch_img(url, out, headers=None):
     try:
-        req = urllib.request.Request(url, headers=UA)
+        req = urllib.request.Request(url, headers=headers or UA)
         with urllib.request.urlopen(req, timeout=30) as r:
             b = r.read()
         if len(b) < 3000: return False
@@ -50,8 +60,39 @@ def get_clean_photo(it, news, out):
         if ok:
             if c is not it: print("clean photo from other source", c.get("sourceName"))
             return out
+    # last resort (user 2026-12-30: every post needs a photo): a free Wikimedia Commons photo of the subject/place
+    for q in [x for x in [(it.get("img_query") or "").strip(), (it.get("loc_en") or "").strip(), "Afghanistan landscape"] if x]:
+        if commons_photo(q, out):
+            print("commons photo for", it["title"][:50], "|", q); return out
     print("no clean photo for", it["title"][:60])
     return ""
+
+def commons_photo(q, out):
+    import urllib.parse, random
+    u = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=12"
+         "&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=1280&gsrsearch=" + urllib.parse.quote("filetype:bitmap " + q))
+    d = {}
+    for k in range(3):
+        try:
+            d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "AlNibrasBot/1.0 (alnibras.dpdns.org)"}), timeout=30))
+            if "error" not in d: break
+            print("commons busy", d["error"].get("code")); time.sleep(6)
+        except Exception as e:
+            print("commons fail", e); time.sleep(6)
+    pages = sorted((d.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    for pg in pages:
+        ii = (pg.get("imageinfo") or [{}])[0]
+        if ii.get("mime") != "image/jpeg" or ii.get("width", 0) < 800 or ii.get("height", 0) < 500: continue
+        if ii.get("width", 1) / max(1, ii.get("height", 1)) > 2.2: continue
+        raw = out.replace(".jpg", "-cm.jpg")
+        if not fetch_img(ii.get("thumburl") or ii["url"], raw, {"User-Agent": "AlNibrasBot/1.0 (https://alnibras.dpdns.org; bot@alnibras.dpdns.org)"}): continue
+        ok = None
+        try: ok = clean_img(raw, out)
+        except Exception as e: print("clean error", e)
+        if not ok: os.replace(raw, out)   # Commons photos are plain photographs; keep it if vision is unavailable
+        else: os.path.exists(raw) and os.remove(raw)
+        return True
+    return False
 
 def redo_pending():
     """Re-make pending (and today's published auto) posters: clean photo, fresh poster text, new poster."""
@@ -87,6 +128,22 @@ def redo_pending():
         if it.get("poster") and it["poster"] not in ok and not os.path.exists(it["poster"]): it["poster"] = ""
     save("data/queue.json", q); save("data/articles.json", doc); print("redo", len(ok), "/", len(jobs))
 
+def fill_from_queue(arts_doc, queue, used=0):
+    """Quota still open: publish the freshest non-anti pending items (under 6 h old) that have a poster with a photo."""
+    room, _ = quota_now(arts_doc["articles"]); room -= used
+    if room <= 0: return
+    cut = now() - dt.timedelta(hours=6)
+    for it in list(queue["items"]):
+        if room <= 0: break
+        if it.get("type") == "reel" or it.get("status") != "pending" or it.get("anti") is not False: continue
+        if not it.get("poster") or not it.get("image") or not os.path.exists(it["poster"]): continue
+        try:
+            if dt.datetime.fromisoformat(it.get("queued", "")) < cut: continue
+        except Exception: continue
+        queue["items"].remove(it); it["status"] = "published"; it["published"] = kiso(); it.pop("reason", None)
+        arts_doc["articles"].append(it); room -= 1; print("AUTO from queue", it["title"])
+    save("data/articles.json", arts_doc); save("data/queue.json", queue)
+
 def main():
     if os.environ.get("REDO_POSTERS") == "1": redo_pending()
     state = load("data/auto_state.json", {"seen": {}, "stories": {}})
@@ -117,11 +174,19 @@ def main():
     fresh.sort(key=lambda x: (bool(x.get("intl")), not x.get("important"), x.get("group") not in ("emirate", "official")))
     batch = fresh[:PER_RUN]
     if not batch:
-        save("data/auto_state.json", state); print("nothing new"); return
+        save("data/auto_state.json", state); print("nothing new"); fill_from_queue(arts_doc, queue); return
     recent = [a.get('title', '') for a in arts[-40:]] + [q.get('title', '') for q in queue['items'][:40]]
     res = classify(batch, recent)
     known = [toks(a.get("title")) for a in arts[-80:]] + [toks(q.get("title")) for q in queue["items"]]
     jobs, plans, auto_n = [], [], 0
+    room, done_today = quota_now(arts)
+    print("daily auto so far", done_today, "room now", room)
+    # rank: positive/auto first, then important domestic, then important world; anti never auto
+    def rank(n):
+        o = res.get(n) or {}; it = batch[n]
+        return (o.get("decision") != "auto", not it.get("important"), bool(it.get("intl")))
+    order = sorted(range(len(batch)), key=rank)
+    batch = [batch[n] for n in order]; res = {i: res.get(n) for i, n in enumerate(order)}
     os.makedirs("images/auto", exist_ok=True)
     for n, it in enumerate(batch):
         state["seen"][it["id"]] = t0
@@ -136,13 +201,16 @@ def main():
         brk = bool(o.get("breaking")) and not o.get("anti") and it.get("group") in ("emirate", "official", "media", "intl") 
         if brk: dec = "breaking"  # user 2026-12-27: urgent, accurate, not anti-IEA -> breaking poster, publish without asking
         if dec == "auto" and o.get("anti"): dec = "review"
-        if dec == "auto" and auto_n >= MAX_AUTO: dec = "review"
+        # fill the daily quota with non-anti news (domestic or world) even when the AI said review
+        if dec == "review" and not o.get("anti") and auto_n < room: dec = "auto"
+        if dec == "auto" and auto_n >= max(room, 0): dec = "review"
         if dec == "auto": auto_n += 1
         if sk: state["stories"][sk] = t0
         known.append(tk)
         aid = "a" + it["id"][:9]
         date = now().strftime("%Y-%m-%d")
         photo = f"images/auto/{date}-{aid}.jpg"
+        it["img_query"] = o.get("img_query", "")
         photo = get_clean_photo(it, news, photo)  # user rule: never another outlet's poster/logo
         poster = f"images/auto/{date}-{aid}-poster.jpg"
         purl = ("data:image/jpeg;base64," + base64.b64encode(open(photo, "rb").read()).decode()) if photo else ""
@@ -154,7 +222,7 @@ def main():
                "body": o["body"], "category": o["category"] if o["category"] in ("afghanistan", "world", "politics", "economy", "sports", "health", "tech") else "afghanistan",
                "location": o.get("location", ""), "image": photo, "poster": poster if poster in done else "",
                "video": it.get("video", ""), "source_name": it["sourceName"], "source_url": it["url"],
-               "breaking": dec == "breaking", "important": bool(it.get("important")), "auto": True,
+               "breaking": dec == "breaking", "anti": bool(o.get("anti")), "important": bool(it.get("important")), "auto": True,
                "news_time": it.get("time", ""), "published": kiso(), "updated": kiso(), "slug": f"{now().strftime('%Y-%m-%d')}-{aid}"}
         if dec in ("auto", "breaking"):
             art["status"] = "published"; arts.append(art); print("AUTO", art["title"])
@@ -162,6 +230,7 @@ def main():
             art["status"] = "pending"; art["reason"] = o.get("reason", ""); art["queued"] = kiso()
             queue["items"].insert(0, art); print("QUEUE", art["title"], "|", art["reason"])
     queue["items"] = queue["items"][:120]
+    fill_from_queue(arts_doc, queue, used=auto_n)
     save("data/articles.json", arts_doc); save("data/queue.json", queue); save("data/auto_state.json", state)
 
 if __name__ == "__main__":
