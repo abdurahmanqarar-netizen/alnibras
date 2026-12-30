@@ -61,7 +61,7 @@ def get_clean_photo(it, news, out):
             if c is not it: print("clean photo from other source", c.get("sourceName"))
             return out
     # last resort (user 2026-12-30: every post needs a photo): a free Wikimedia Commons photo of the subject/place
-    for q in [x for x in [(it.get("img_query") or "").strip(), (it.get("loc_en") or "").strip(), "Afghanistan landscape"] if x]:
+    for q in [x for x in [(it.get("img_query") or "").strip(), (it.get("loc_en") or "").strip(), "Kabul"] if x]:
         if commons_photo(q, out):
             print("commons photo for", it["title"][:50], "|", q); return out
     print("no clean photo for", it["title"][:60])
@@ -80,6 +80,16 @@ def commons_photo(q, out):
         except Exception as e:
             print("commons fail", e); time.sleep(6)
     pages = sorted((d.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    if not pages and len(q.split()) <= 2:  # search busy/empty: browse the place's Commons category instead (no search engine)
+        try:
+            cu = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=categorymembers&gcmtype=file&gcmlimit=40"
+                  "&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=1280&gcmtitle=" + urllib.parse.quote("Category:" + q.strip().title()))
+            d = json.load(urllib.request.urlopen(urllib.request.Request(cu, headers={"User-Agent": "AlNibrasBot/1.0 (alnibras.dpdns.org)"}), timeout=30))
+            bad = ("army", "marine", "soldier", "usace", "-m-", "-d-", "military", "troop", "isaf", "taliban", "map")
+            pages = [p for p in (d.get("query") or {}).get("pages", {}).values() if not any(b in p.get("title", "").lower() for b in bad)]
+            random.shuffle(pages)
+        except Exception as e:
+            print("commons category fail", e)
     for pg in pages:
         ii = (pg.get("imageinfo") or [{}])[0]
         if ii.get("mime") != "image/jpeg" or ii.get("width", 0) < 800 or ii.get("height", 0) < 500: continue
@@ -203,14 +213,14 @@ def main():
         if dec == "auto" and o.get("anti"): dec = "review"
         # fill the daily quota with non-anti news (domestic or world) even when the AI said review
         if dec == "review" and not o.get("anti") and auto_n < room: dec = "auto"
-        if dec == "auto" and auto_n >= max(room, 0): dec = "review"
+        if dec == "auto" and auto_n >= max(room, MAX_AUTO): dec = "review"  # positive news keeps its own per-run allowance
         if dec == "auto": auto_n += 1
         if sk: state["stories"][sk] = t0
         known.append(tk)
         aid = "a" + it["id"][:9]
         date = now().strftime("%Y-%m-%d")
         photo = f"images/auto/{date}-{aid}.jpg"
-        it["img_query"] = o.get("img_query", "")
+        it["img_query"] = o.get("img_query", ""); it["loc_en"] = o.get("loc_en", "")
         photo = get_clean_photo(it, news, photo)  # user rule: never another outlet's poster/logo
         poster = f"images/auto/{date}-{aid}-poster.jpg"
         purl = ("data:image/jpeg;base64," + base64.b64encode(open(photo, "rb").read()).decode()) if photo else ""
