@@ -77,3 +77,52 @@ def clean(path, out):
     if min(im.size) < 200: return None
     im.save(out, "JPEG", quality=90)
     return out
+
+
+DESC = ("Describe this news photo as a prompt for an image generator, in English, 40-70 words: the scene, people (clothing, "
+        "pose, number), objects, setting, light, camera angle and colors. Describe ONLY the real photographed scene; ignore and do not "
+        "mention any logos, watermarks, text, captions, banners or graphic overlays. Return JSON {\"prompt\": str}.")
+
+def describe(jpeg_bytes):
+    small = Image.open(io.BytesIO(jpeg_bytes)).convert("RGB"); small.thumbnail((768, 768))
+    buf = io.BytesIO(); small.save(buf, "JPEG", quality=85)
+    body = {"contents": [{"role": "user", "parts": [
+        {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode()}}, {"text": DESC}]}],
+        "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}
+    for m in MODELS:
+        for attempt in range(3):
+            try:
+                url = BASE + m + ":generateContent" + (("?key=" + KEY) if KEY else "")
+                req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    d = json.load(r)
+                o = json.loads("".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"]))
+                if isinstance(o, dict) and o.get("prompt"): return o["prompt"]
+            except Exception as e:
+                print("describe", m, str(e)[:100]); time.sleep(4 + 4 * attempt)
+    return None
+
+def generate_similar(src_bytes, hint, out):
+    """User rule 2026-12-30: when the story's photo carries another outlet's marks, make a new picture that looks like it
+    (Gemini describes the real scene, a free image model draws it). Returns out or None."""
+    import urllib.parse
+    prompt = describe(src_bytes) if src_bytes else None
+    if not prompt:
+        if not hint: return None
+        prompt = "news photograph of: " + hint[:200]
+    prompt = ("realistic documentary news photograph, natural light, " + prompt +
+              ", no text, no letters, no logo, no watermark")[:900]
+    for seed in (11, 23, 37):
+        u = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt) +
+             f"?width=1280&height=800&nologo=true&seed={seed}")
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "AlNibrasBot/1.0"}), timeout=120) as r:
+                b = r.read()
+            im = Image.open(io.BytesIO(b)).convert("RGB")
+            W, H = im.size
+            if W < 600: continue
+            im = im.crop((0, 0, W, int(H * 0.92)))  # drop the generator's corner mark
+            im.save(out, "JPEG", quality=90); return out
+        except Exception as e:
+            print("gen fail", seed, str(e)[:100]); time.sleep(5)
+    return None

@@ -3,7 +3,7 @@
 import json, os, re, time, hashlib, datetime as dt, urllib.request
 from ai import classify, headlines, fix_terms
 from render_poster import render_many
-from cleanimg import clean as clean_img
+from cleanimg import clean as clean_img, generate_similar
 import base64
 NEWS = "https://raw.githubusercontent.com/abdurahmanqarar-netizen/bodyatlas/main/nibras/data/news.json"
 KABUL = dt.timezone(dt.timedelta(hours=4, minutes=30))
@@ -49,9 +49,10 @@ def get_clean_photo(it, news, out):
     cands = [it] + sorted([x for x in news if x is not it and x.get("image") and x["image"] != it["image"]
                            and len(tk & toks(x["title"] + " " + (x.get("text") or "")[:200])) / max(1, len(tk | toks(x["title"]))) > 0.25],
                           key=lambda x: -len(tk & toks(x["title"])))[:2]
-    raw = out.replace(".jpg", "-src.jpg")
+    raw = out.replace(".jpg", "-src.jpg"); first = None
     for c in cands:
         if not fetch_img(c["image"], raw): continue
+        if first is None: first = open(raw, "rb").read()
         try:
             ok = clean_img(raw, out)
         except Exception as e:
@@ -60,10 +61,13 @@ def get_clean_photo(it, news, out):
         if ok:
             if c is not it: print("clean photo from other source", c.get("sourceName"))
             return out
-    # last resort (user 2026-12-30: every post needs a photo): a free Wikimedia Commons photo of the subject/place
-    for q in [x for x in [(it.get("img_query") or "").strip(), (it.get("loc_en") or "").strip(), "Kabul"] if x]:
-        if commons_photo(q, out):
-            print("commons photo for", it["title"][:50], "|", q); return out
+    # last resort (user 2026-12-30): no unlabeled photo -> AI-make a new picture like the story's own photo; never use an unrelated photo
+    hint = " ".join(x for x in [it.get("img_query") or "", it.get("loc_en") or "", it.get("title") or ""] if x)
+    try:
+        if generate_similar(first, hint, out):
+            print("AI similar photo for", it["title"][:50]); return out
+    except Exception as e:
+        print("similar gen error", e)
     print("no clean photo for", it["title"][:60])
     return ""
 
