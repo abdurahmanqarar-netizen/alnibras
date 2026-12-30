@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
         with: { path: ~/.cache/ms-playwright, key: pw-chromium-v1 }
-      - run: pip install -q playwright feedparser requests beautifulsoup4 pillow && python3 -m playwright install --with-deps chromium
+      - run: pip install -q playwright feedparser requests beautifulsoup4 pillow opencv-python-headless numpy && python3 -m playwright install --with-deps chromium
       - name: Fresh news
         if: github.event_name != 'push'
         run: |

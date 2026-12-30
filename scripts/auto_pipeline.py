@@ -61,7 +61,8 @@ def get_clean_photo(it, news, out):
         if ok:
             if c is not it: print("clean photo from other source", c.get("sourceName"))
             return out
-    # last resort (user 2026-12-30): no unlabeled photo -> AI-make a new picture like the story's own photo; never use an unrelated photo
+    # last resort (user 2026-12-30): photo unreadable or covered by marks -> AI-make a new picture like the story's own photo.
+    # (Normally the marks are erased from the real photo by inpainting, so faces never change.)
     hint = " ".join(x for x in [it.get("img_query") or "", it.get("loc_en") or "", it.get("title") or ""] if x)
     try:
         if generate_similar(first, hint, out):

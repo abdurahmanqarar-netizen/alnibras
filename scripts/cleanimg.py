@@ -66,11 +66,13 @@ def clean(path, out):
         return None
     r = best_rect(marks)
     if not r:
-        print("no clean area"); return None
+        print("no clean area -> inpaint"); return inpaint(im, marks, out)
     y0, x0, y1, x1 = r
     W, H = im.size
-    if (y1 - y0) * (x1 - x0) < 0.25 * 1e6:
-        print("clean area too small", r, len(marks), "marks"); return None
+    if (y1 - y0) * (x1 - x0) < 0.55 * 1e6:
+        # user 2026-12-30: keep the same photo and the same faces -> erase only the marks (inpaint), never redraw people
+        print("crop would lose too much", r, len(marks), "marks -> inpaint")
+        return inpaint(im, marks, out)
     if r != (0, 0, 1000, 1000):
         im = im.crop((int(x0 * W / 1000), int(y0 * H / 1000), int(x1 * W / 1000), int(y1 * H / 1000)))
         print("cropped", r, len(marks), "marks")
@@ -126,3 +128,32 @@ def generate_similar(src_bytes, hint, out):
         except Exception as e:
             print("gen fail", seed, str(e)[:100]); time.sleep(5)
     return None
+
+
+def inpaint(im, marks, out):
+    """Erase the detected logos/text/banners from the photo itself; everything else (faces, people) stays untouched."""
+    import numpy as np, cv2
+    W, H = im.size
+    a = np.array(im)[:, :, ::-1].copy()
+    mask = np.zeros((H, W), np.uint8)
+    for b in marks:
+        y0, x0, y1, x1 = [max(0, min(1000, int(v))) for v in b]
+        if y1 <= y0 or x1 <= x0: continue
+        py, px = int(H * 0.012) + 2, int(W * 0.012) + 2
+        cv2.rectangle(mask, (max(0, int(x0 * W / 1000) - px), max(0, int(y0 * H / 1000) - py)),
+                      (min(W - 1, int(x1 * W / 1000) + px), min(H - 1, int(y1 * H / 1000) + py)), 255, -1)
+    cover = mask.mean() / 255
+    if cover > 0.45:
+        print("marks cover", round(cover, 2), "of the photo; not usable"); return None
+    # full-width bars at the very top/bottom (tickers, title panels) are cut off instead of painted over
+    rows = mask.mean(axis=1) / 255
+    top = 0
+    while top < H * 0.3 and rows[top] > 0.8: top += 1
+    bot = H
+    while bot > H * 0.7 and rows[bot - 1] > 0.8: bot -= 1
+    a, mask = a[top:bot], mask[top:bot]
+    r = max(3, int(min(a.shape[:2]) * 0.01))
+    res = cv2.inpaint(a, mask, r, cv2.INPAINT_TELEA)
+    Image.fromarray(res[:, :, ::-1]).save(out, "JPEG", quality=90)
+    print("inpainted", round(cover, 2), "of the photo")
+    return out
