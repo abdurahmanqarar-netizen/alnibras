@@ -175,8 +175,15 @@ def main():
     state["seen"] = {k: v for k, v in state["seen"].items() if v > cut}
     state["stories"] = {k: v for k, v in state["stories"].items() if v > t0 - 86400}
     first = not state.get("init")
-    fresh = []
-    for it in news:
+    test_n = int(os.environ.get("TEST_N", "0") or 0)  # user 2026-12-30: make a few test items straight to the review queue
+    if test_n:
+        pool = [x for x in news if x.get("image") and not x.get("video")]
+        pool.sort(key=lambda x: x.get("time", ""), reverse=True)
+        fresh = pool[:test_n * 3]
+        state["init"] = True; first = False
+        global MAX_AUTO, DAILY_AUTO; MAX_AUTO = 0; DAILY_AUTO = 0
+    fresh = [] if not test_n else fresh
+    for it in ([] if test_n else news):
         if it["id"] in state["seen"]: continue
         try: age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(it["time"].replace("Z", "+00:00"))).total_seconds() / 3600
         except Exception: age = 0
@@ -206,18 +213,21 @@ def main():
     for n, it in enumerate(batch):
         state["seen"][it["id"]] = t0
         o = res.get(n)
-        if not o or o["decision"] == "skip" or o.get("dup"): continue
+        if test_n and len(plans) >= test_n: break
+        if not o or (not test_n and (o["decision"] == "skip" or o.get("dup"))): continue
         fix_terms(o)
         sk = re.sub(r"\W+", "-", (o.get("story") or "").lower()).strip("-")
-        if sk and sk in state["stories"]: continue
         tk = toks(o["title"])
-        if any(k and tk and len(tk & k) / len(tk | k) > 0.35 for k in known): continue
+        if not test_n:
+            if sk and sk in state["stories"]: continue
+            if any(k and tk and len(tk & k) / len(tk | k) > 0.35 for k in known): continue
         dec = o["decision"]
         brk = bool(o.get("breaking")) and not o.get("anti") and it.get("group") in ("emirate", "official", "media", "intl") 
-        if brk: dec = "breaking"  # user 2026-12-27: urgent, accurate, not anti-IEA -> breaking poster, publish without asking
+        if brk and not test_n: dec = "breaking"  # user 2026-12-27: urgent, accurate, not anti-IEA -> breaking poster, publish without asking
         if dec == "auto" and o.get("anti"): dec = "review"
         # fill the daily quota with non-anti news (domestic or world) even when the AI said review
         if dec == "review" and not o.get("anti") and auto_n < room: dec = "auto"
+        if test_n: dec = "review"; o["reason"] = "ازموینه: د عکس نوې پاکول"
         if dec == "auto" and auto_n >= max(room, MAX_AUTO): dec = "review"  # positive news keeps its own per-run allowance
         if dec == "auto": auto_n += 1
         if sk: state["stories"][sk] = t0
@@ -245,7 +255,7 @@ def main():
             art["status"] = "pending"; art["reason"] = o.get("reason", ""); art["queued"] = kiso()
             queue["items"].insert(0, art); print("QUEUE", art["title"], "|", art["reason"])
     queue["items"] = queue["items"][:120]
-    fill_from_queue(arts_doc, queue, used=auto_n)
+    if not test_n: fill_from_queue(arts_doc, queue, used=auto_n)
     save("data/articles.json", arts_doc); save("data/queue.json", queue); save("data/auto_state.json", state)
 
 if __name__ == "__main__":
