@@ -1883,7 +1883,13 @@
   "5044c1e9df44351d": 1798747447.623184,
   "1f416744f4907ceb": 1798747447.623184,
   "eca9dbdc309cd5a1": 1798747447.623184,
-  "6fb8caa3af11c360": 1798747447.623184
+  "6fb8caa3af11c360": 1798747447.623184,
+  "c0f39981f350df20": 1798748337.3252482,
+  "b0a9bc455ccbe523": 1798748337.3252482,
+  "b45dae3866f99d77": 1798748337.3252482,
+  "f1beddb0f7da85af": 1798748337.3252482,
+  "787d83960fcf4889": 1798748337.3252482,
+  "45469d3a151699a6": 1798748337.3252482
  },
  "stories": {
   "prisons-debts-payment": 1798663131.8160174,
@@ -1981,7 +1987,9 @@
   "gaza-strip-airstrikes-child-killed": 1798746542.031588,
   "nablus-settler-attack-palestinians": 1798746542.031588,
   "taiz-ballistic-missiles-houthi": 1798746542.031588,
-  "egypt-eritrea-sudan-border-condemnation": 1798746542.031588
+  "egypt-eritrea-sudan-border-condemnation": 1798746542.031588,
+  "gaza-sick-children-treatment": 1798748337.3252482,
+  "karachi-new-year-aerial-firing": 1798748337.3252482
  },
  "init": true
 }
