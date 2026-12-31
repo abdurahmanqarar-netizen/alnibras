@@ -1623,7 +1623,9 @@
   "099d3c585064ae99": 1798751945.627732,
   "faac7ccc9f76b3de": 1798752841.8438046,
   "f3ba529040a1f399": 1798752841.8438046,
-  "eb6778d2701fba92": 1798753757.6471965
+  "eb6778d2701fba92": 1798753757.6471965,
+  "b87f32da88c3e7cd": 1798754642.7280807,
+  "37fa2a799243dcd8": 1798754642.7280807
  },
  "stories": {
   "moia-private-guards-uniform": 1798680154.911757,
@@ -1725,7 +1727,8 @@
   "red-sea-houthi-attacks": 1798751044.0084763,
   "afghanistan-snow-rain-warning": 1798751044.0084763,
   "ocha-aid-afghanistan-2027": 1798751945.627732,
-  "pakistan-new-provinces-debate-sanaullah": 1798751945.627732
+  "pakistan-new-provinces-debate-sanaullah": 1798751945.627732,
+  "regional-engagement-islamic-emirate": 1798754642.7280807
  },
  "init": true
 }
