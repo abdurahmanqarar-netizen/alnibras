@@ -176,64 +176,6 @@
    "queued": "2026-12-31T05:55:31+04:30"
   },
   {
-   "id": "reel-2026-12-31",
-   "type": "reel",
-   "slug": "reel-2026-12-31",
-   "status": "pending",
-   "title": "د نن ورځې مهم خبرونه – النبراس",
-   "summary": "د نن ورځې د هېواد او سیمې مهم خبرونه او پرمختګونه دلته ولولئ. النبراس نیوز تاسو ته تازه او دقیق خبرونه وړاندې کوي.",
-   "video": "videos/daily/2026-12-31.mp4",
-   "items": [
-    {
-     "headline": "د مخابراتو او معلوماتي ټکنالوژۍ وزیر هلمند کې د مخابراتي خدمتونو پر پراختیا خبرې وکړې.",
-     "location": "لښکرګاه",
-     "imageUrl": "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/images/auto/2026-12-31-aa08a6b8c1.jpg",
-     "videoUrl": ""
-    },
-    {
-     "headline": "د پېښو پر وړاندې مبارزې ادارې کابل کې د ملګرو ملتونو له استازي سره وکتل.",
-     "location": "کابل",
-     "imageUrl": "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/images/auto/2026-12-31-a4f58234d7.jpg",
-     "videoUrl": ""
-    },
-    {
-     "headline": "د افغان سوداګرۍ خونې رییس کابل کې د چین له نوي سفیر سره وکتل.",
-     "location": "کابل",
-     "imageUrl": "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/images/auto/2026-12-31-a9c881181f.jpg",
-     "videoUrl": ""
-    },
-    {
-     "headline": "د هلمند په ګرشک ولسوالۍ کې د ۵۹ کیلومتره سړک د بیارغونې چارې پیل شوې.",
-     "location": "ګرشک",
-     "imageUrl": "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/images/auto/2026-12-31-a41d7a359c.jpg",
-     "videoUrl": ""
-    },
-    {
-     "headline": "په تهران کې افغان سفیر د ایران بهرنیو چارو وزارت له قونسلي رییس سره وکتل.",
-     "location": "تهران",
-     "imageUrl": "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/images/auto/2026-12-31-a5a0c06542.jpg",
-     "videoUrl": ""
-    },
-    {
-     "headline": "د سرحدونو وزارت مرستیال ننګرهار کې له خلکو د فرمانونو په پلي کولو کې همکاري وغوښته.",
-     "location": "جلال‌آباد",
-     "imageUrl": "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/images/auto/2026-12-31-a85105b892.jpg",
-     "videoUrl": ""
-    },
-    {
-     "headline": "په هرات کې د شپږ میلیونه افغانیو په ارزښت د څښاک اوبو پروژې پیل شوې.",
-     "location": "هرات",
-     "imageUrl": "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/images/auto/2026-12-31-ad3e192c85.jpg",
-     "videoUrl": ""
-    }
-   ],
-   "reason": "دغه ټاکل شوي خبرونه د هېواد د بیارغونې، دیپلوماتیکو اړیکو او عامه خدماتو په اړه خورا مهم خبرونه پوښي.",
-   "queued": "2026-12-31T02:11:17+04:30",
-   "news_time": "2026-12-31T02:11:17+04:30",
-   "image": "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/images/auto/2026-12-31-aa08a6b8c1.jpg",
-   "category": "video"
-  },
-  {
    "id": "a50f184633",
    "title": "کابل کې د لاسي بم چاودنه",
    "headline": "د کابل ښار په پُل یک پېسه سیمه کې د لاسي بم چاودنې له امله یو امنیتي کس وژل شوی او یو ملکي وګړی ټپي شوی دی.",

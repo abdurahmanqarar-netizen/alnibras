@@ -15,6 +15,8 @@ def kiso(): return dt.datetime.now(KABUL).strftime("%Y-%m-%dT%H:%M:%S+04:30")
 def load(p, d):
     try: return json.load(open(p, encoding="utf-8"))
     except Exception: return d
+if now.hour < 12 and os.environ.get("FORCE") != "1":
+    print("late run of last evening's schedule (before 12:00 Kabul); not taking today's reel slot"); sys.exit(0)
 STATE = "data/daily_posted.json"; state = load(STATE, {}); done = state.setdefault(today, {})
 if done.get("reel") and os.environ.get("FORCE") != "1":
     print("reel already done today"); sys.exit(0)
