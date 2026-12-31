@@ -1868,7 +1868,18 @@
   "f0778e0a475558d0": 1798745689.9968135,
   "82bdd9cfb0648761": 1798745689.9968135,
   "cd80be5157a23290": 1798745689.9968135,
-  "327c9aa7ca9ac0d0": 1798745689.9968135
+  "327c9aa7ca9ac0d0": 1798745689.9968135,
+  "90d9f2c15245a4cb": 1798746542.031588,
+  "5ef1ce8a04275da4": 1798746542.031588,
+  "fb62d587cbb5cfea": 1798746542.031588,
+  "2a452dac967497cc": 1798746542.031588,
+  "b2b8cebcc2e3930e": 1798746542.031588,
+  "33f5459e508c6452": 1798746542.031588,
+  "78e19f487a9ae9ca": 1798746542.031588,
+  "1d40a5d53688dcf3": 1798746542.031588,
+  "01e656ca2cbb2bad": 1798746542.031588,
+  "716a85540d8b2d75": 1798746542.031588,
+  "8959edb4c44b0d3e": 1798746542.031588
  },
  "stories": {
   "prisons-debts-payment": 1798663131.8160174,
@@ -1959,7 +1970,14 @@
   "israel-board-of-peace-hamas-deadline": 1798745689.9968135,
   "syria-daraa-israeli-airstrikes": 1798745689.9968135,
   "sudan-ethiopia-border-tensions": 1798745689.9968135,
-  "strait-of-hormuz-oil-blockade": 1798745689.9968135
+  "strait-of-hormuz-oil-blockade": 1798745689.9968135,
+  "turkey-gabar-oil-production-record": 1798746542.031588,
+  "balochistan-border-outpost-attack": 1798746542.031588,
+  "eu-representative-afghanistan-aid": 1798746542.031588,
+  "gaza-strip-airstrikes-child-killed": 1798746542.031588,
+  "nablus-settler-attack-palestinians": 1798746542.031588,
+  "taiz-ballistic-missiles-houthi": 1798746542.031588,
+  "egypt-eritrea-sudan-border-condemnation": 1798746542.031588
  },
  "init": true
 }
