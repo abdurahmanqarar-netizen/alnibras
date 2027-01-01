@@ -1827,7 +1827,12 @@
   "5dd59a27f4398d6e": 1798830256.3990905,
   "cff5fddf6c4f87cf": 1798831151.1492374,
   "6a007bca04b6ba57": 1798831151.1492374,
-  "fefe723e0915f912": 1798831151.1492374
+  "fefe723e0915f912": 1798831151.1492374,
+  "a0c4444fad6c512f": 1798832042.1525812,
+  "b354b14401d2a8bc": 1798832042.1525812,
+  "62239c32e8965a4c": 1798832042.1525812,
+  "d5bfc8af4ab7370b": 1798832042.1525812,
+  "be0f30f85ecf9562": 1798832042.1525812
  },
  "stories": {
   "madrassah-graduates-appointments": 1798745689.9968135,
@@ -1956,7 +1961,9 @@
   "samangan-car-accident-river": 1798830256.3990905,
   "ocha-el-nino-afghanistan-flood": 1798831151.1492374,
   "yemen-taiz-marib-attack": 1798831151.1492374,
-  "trump-iran-military-options": 1798831151.1492374
+  "trump-iran-military-options": 1798831151.1492374,
+  "israel-iran-military-readiness": 1798832042.1525812,
+  "pakistan-airstrikes-afghanistan-border": 1798832042.1525812
  },
  "init": true
 }
