@@ -1762,14 +1762,16 @@
   "5b67654da96c00d1": 1798821252.6581883,
   "86fe744ba2f5699b": 1798821252.6581883,
   "8567c47d87c615e1": 1798821252.6581883,
-  "1c6a7570a2fc1689": 1798821252.6581883
+  "1c6a7570a2fc1689": 1798821252.6581883,
+  "4e3e5e65eb0b801b": 1798822135.2094665,
+  "8d76c793fe0fa343": 1798822135.2094665,
+  "bcf658bc4a71bc97": 1798822135.2094665,
+  "43edd15b14db95fb": 1798822135.2094665,
+  "edd9a368fe55b548": 1798822135.2094665,
+  "c5897e1df2e0f5b8": 1798822135.2094665,
+  "6798c03dc62e7669": 1798822135.2094665
  },
  "stories": {
-  "afghanistan-t20-league-trophy-kabul": 1798735327.596006,
-  "un-women-essential-services-afghanistan": 1798735327.596006,
-  "afghan-students-lahore-court": 1798735327.596006,
-  "hamed-zuhoor-released-herat": 1798735327.596006,
-  "afghan-workers-killed-balochistan-mines": 1798735327.596006,
   "casa-thousand-project": 1798735741.4812164,
   "anwar-ul-haq-ahady-federalism": 1798735741.4812164,
   "latin-america-cuba-trump": 1798735741.4812164,
@@ -1905,7 +1907,9 @@
   "laghman-commercial-center-open": 1798818532.8391266,
   "iran-fars-afghan-workers-ban": 1798818532.8391266,
   "helmand-kandahar-visit": 1798821252.6581883,
-  "badakhshan-clash-mine": 1798821252.6581883
+  "badakhshan-clash-mine": 1798821252.6581883,
+  "weather-snow-rain-forecast": 1798822135.2094665,
+  "zabul-traffic-accident-deaths": 1798822135.2094665
  },
  "init": true
 }
