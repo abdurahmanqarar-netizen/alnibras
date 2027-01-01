@@ -4,7 +4,7 @@ on:
     - cron: "3,18,33,48 * * * *"
   workflow_dispatch:
     inputs:
-      max_auto: { description: 'max auto posts', default: '2' }
+      max_auto: { description: 'max auto posts', default: '0' }
       redo: { description: 'redo pending posters', default: '0' }
       test_n: { description: 'make N test items to review queue', default: '0' }
   push:
@@ -45,7 +45,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NEWS_FILE: /tmp/nf/nibras/data/news.json
           REDO_POSTERS: ${{ github.event.inputs.redo || '0' }}
-          MAX_AUTO: ${{ github.event.inputs.max_auto || '2' }}
+          MAX_AUTO: ${{ github.event.inputs.max_auto || '0' }}
           TEST_N: ${{ github.event.inputs.test_n || '0' }}
       - run: python3 scripts/build.py
       - run: python3 scripts/fb_post.py
