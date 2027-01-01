@@ -1769,16 +1769,10 @@
   "43edd15b14db95fb": 1798822135.2094665,
   "edd9a368fe55b548": 1798822135.2094665,
   "c5897e1df2e0f5b8": 1798822135.2094665,
-  "6798c03dc62e7669": 1798822135.2094665
+  "6798c03dc62e7669": 1798822135.2094665,
+  "eb6dde1fda68a998": 1798823030.607364
  },
  "stories": {
-  "casa-thousand-project": 1798735741.4812164,
-  "anwar-ul-haq-ahady-federalism": 1798735741.4812164,
-  "latin-america-cuba-trump": 1798735741.4812164,
-  "pakistan-journalists-peca": 1798735741.4812164,
-  "kp-minimum-marriage-age": 1798735741.4812164,
-  "tehran-afghan-women-protest": 1798735741.4812164,
-  "russian-tourist-rescued-gb": 1798735741.4812164,
   "afg-futsal-league-2027": 1798736644.2704558,
   "un-women-funds-afg": 1798736644.2704558,
   "ocha-aid-afghanistan": 1798736644.2704558,
@@ -1909,7 +1903,8 @@
   "helmand-kandahar-visit": 1798821252.6581883,
   "badakhshan-clash-mine": 1798821252.6581883,
   "weather-snow-rain-forecast": 1798822135.2094665,
-  "zabul-traffic-accident-deaths": 1798822135.2094665
+  "zabul-traffic-accident-deaths": 1798822135.2094665,
+  "helmand-mine-blast": 1798823030.607364
  },
  "init": true
 }
