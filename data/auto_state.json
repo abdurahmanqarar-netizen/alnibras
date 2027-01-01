@@ -1782,13 +1782,16 @@
   "61bb921c86152d6e": 1798823964.4030356,
   "8214fd72dc7bba4d": 1798823964.4030356,
   "6c051e0cd08ffeb9": 1798823964.4030356,
-  "751b5f42f0a94e4d": 1798823964.4030356
+  "751b5f42f0a94e4d": 1798823964.4030356,
+  "4a396e7526caf113": 1798824865.52958,
+  "b8239a208f9bb980": 1798824865.52958,
+  "e4186617b3e0e0fa": 1798824865.52958,
+  "03987d15afb0ecbf": 1798824865.52958,
+  "b99662df91a46384": 1798824865.52958,
+  "0da2175b83b25de5": 1798824865.52958,
+  "631f613d563810d2": 1798824865.52958
  },
  "stories": {
-  "pakistan-military-casualties-khyber": 1798738440.6083353,
-  "migrants-deaths-sea-mediterranean": 1798738440.6083353,
-  "beit-sahamur-settlement-plan": 1798738440.6083353,
-  "afghan-female-students-lahore-medical": 1798738440.6083353,
   "afghanistan-armed-clashes-claims": 1798739340.775651,
   "turkiye-us-sanctions-s-400": 1798739340.775651,
   "israel-airstrike-lebanon-tripoli": 1798739340.775651,
@@ -1912,7 +1915,11 @@
   "west-bank-arrests": 1798823964.4030356,
   "trump-ai-video-iran": 1798823964.4030356,
   "federalism-debate-afghanistan": 1798823964.4030356,
-  "unifil-withdrawal-lebanon": 1798823964.4030356
+  "unifil-withdrawal-lebanon": 1798823964.4030356,
+  "russia-ukraine-war-casualties": 1798824865.52958,
+  "us-car-ban-china-russia-iran": 1798824865.52958,
+  "israel-iran-policy-statement": 1798824865.52958,
+  "mula-abdul-salam-zaeef-interview": 1798824865.52958
  },
  "init": true
 }
