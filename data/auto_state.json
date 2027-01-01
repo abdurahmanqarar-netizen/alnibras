@@ -1770,19 +1770,21 @@
   "edd9a368fe55b548": 1798822135.2094665,
   "c5897e1df2e0f5b8": 1798822135.2094665,
   "6798c03dc62e7669": 1798822135.2094665,
-  "eb6dde1fda68a998": 1798823030.607364
+  "eb6dde1fda68a998": 1798823030.607364,
+  "c831015251124df1": 1798823964.4030356,
+  "5eae1af7ab0b062d": 1798823964.4030356,
+  "e7fc8a3ef1bd37e2": 1798823964.4030356,
+  "9b0d01ca8c30c508": 1798823964.4030356,
+  "cfac83137bfe70c8": 1798823964.4030356,
+  "2db90ef429ab8f8a": 1798823964.4030356,
+  "00e3b2469e8a58b3": 1798823964.4030356,
+  "ea13521168770d57": 1798823964.4030356,
+  "61bb921c86152d6e": 1798823964.4030356,
+  "8214fd72dc7bba4d": 1798823964.4030356,
+  "6c051e0cd08ffeb9": 1798823964.4030356,
+  "751b5f42f0a94e4d": 1798823964.4030356
  },
  "stories": {
-  "afg-futsal-league-2027": 1798736644.2704558,
-  "un-women-funds-afg": 1798736644.2704558,
-  "ocha-aid-afghanistan": 1798736644.2704558,
-  "cricket-olympic-qualifier": 1798736644.2704558,
-  "diplomatic-council-statement": 1798736644.2704558,
-  "bamiyan-teachers-recruitment": 1798736644.2704558,
-  "aljazeera-cameraman-sudan": 1798736644.2704558,
-  "yemen-saudi-clashes": 1798737545.9005206,
-  "hungary-girl-killed": 1798737545.9005206,
-  "hormuz-oil-tanker-fire": 1798737545.9005206,
   "pakistan-military-casualties-khyber": 1798738440.6083353,
   "migrants-deaths-sea-mediterranean": 1798738440.6083353,
   "beit-sahamur-settlement-plan": 1798738440.6083353,
@@ -1904,7 +1906,13 @@
   "badakhshan-clash-mine": 1798821252.6581883,
   "weather-snow-rain-forecast": 1798822135.2094665,
   "zabul-traffic-accident-deaths": 1798822135.2094665,
-  "helmand-mine-blast": 1798823030.607364
+  "helmand-mine-blast": 1798823030.607364,
+  "new-townships-construction": 1798823964.4030356,
+  "palestinian-injured-salfit": 1798823964.4030356,
+  "west-bank-arrests": 1798823964.4030356,
+  "trump-ai-video-iran": 1798823964.4030356,
+  "federalism-debate-afghanistan": 1798823964.4030356,
+  "unifil-withdrawal-lebanon": 1798823964.4030356
  },
  "init": true
 }
