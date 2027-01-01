@@ -1,6 +1,31 @@
 {
  "items": [
   {
+   "id": "aa6531fd68",
+   "title": "تېره مياشت په پنځو ولایتونو کې څه باندې ۳۵۰۰ جهادي اثار راټول شول",
+   "headline": "د افغانستان اسلامي امارت د اطلاعاتو او فرهنګ وزارت د جهادي اثارو د ساتنې عمومي رياست له لوري تېره مياشت په پنځو ولایتونو کې څه باندې ۳۵۰۰ تاريخي او جهادي اثار راټول شوي دي.",
+   "summary": "د اطلاعاتو او فرهنګ وزارت اړوند د جهادي اثارو د ساتنې عمومي ریاست پلاوي په پنځو ولایتونو کې ۳۵۰۴ تاریخي او جهادي اثار راټول او موزیمونو ته وسپارل.",
+   "body": "د افغانستان اسلامي امارت د اطلاعاتو او فرهنګ وزارت د جهادي اثارو د ساتنې عمومي رياست له لوري تېره مياشت؛ د هېواد په پنځو ولایتونو کې څه باندې ۳۵۰۰ تاريخي او جهادي اثار راټول شوي دي. باختر اژانس ته د جهادي آثارو د ساتنې عمومي رياست په استول شوې خبرپاڼه کې راغلي چې د دغه رياست اړوند د جهادي اثارو او سندونو د ثبت ریاست پلاوي؛ تېره مياشت د جهادي اثارو د راټولولو په موخه د هېواد پنځو ولايتونو ته ۳۰ ورځنی سفر ترسره کړ چې له کندهار، میدان وردګو، غزني، لوګر او خوست ولايتونو څخه یې ۳۵۰۴ تاریخي او جهادي اثار راټول کړي دي.\n\nد سرچينې د معلوماتو له مخې؛ له کندهار څخه ۱۲۲۶، له غزني څخه ۱۱۴۰، له خوست څخه ۵۴۶، میدان وردګ څخه ۳۷۴ او له لوګر څخه ۲۱۸ قلمه اثار راټول شوي چې د خوندي ساتنې په موخه په مرکز او ولايتونو کې جهادي موزيمونو ته سپارل شوي دي، چې له جملې يې ۱۵۳۳ قلمه د کابل مرکزي جهادي موزیم ته لېږدول شوي، چې ۹۷۵ له غزني، ۳۵۰ له ميدان وردګ، ۱۱۵ له خوست، ۶۴ له لوګر او همدا رنګه ۲۹ قلمه جهادي اثار له کندهار څخه مرکزي موزيم ته سپارل شوي دي.\n\nپه راټولو شویو اثارو او وسایلو کې بېلابېلې سپکې او درنې وسلې، مهمات او چاوديدونکي توکي، پوځي تجهیزات، مخابرې او تخنيکي وسايل، شخصي توکي او یو شمېر نور تاریخي او جهادي اثار شامل دي. د جهادي اثارو د ساتنې عمومي ریاست ژمنه کړې چې دغه رياست په پام کې لري پلاوي يې د هېواد ټولو ولایتونو او سیمو ته سفرونه وکړي، جهادي اثار راټول او جهادي موزیمونو ته یې وسپاري.",
+   "category": "afghanistan",
+   "location": "کابل",
+   "image": "images/auto/2027-01-01-aa6531fd68.jpg",
+   "poster": "images/auto/2027-01-01-aa6531fd68-poster.jpg",
+   "video": "",
+   "source_name": "باختر آژانس",
+   "source_url": "https://www.bakhtarnews.af//%D8%AA%DB%90%D8%B1%D9%87-%D9%85%D9%8A%D8%A7%D8%B4%D8%AA-%DA%85%D9%87-%D8%A8%D8%A7%D9%86%D8%AF%DB%90-%DB%B3%DB%B5%DB%B0%DB%B0-%D8%AC%D9%87%D8%A7%D8%AF%D9%8A-%D8%A7%D9%88-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A-%D8%A7%D8%AB%D8%A7%D8%B1-%D8%B1%D8%A7%D9%BC%D9%88%D9%84-%D8%B4%D9%88%D9%8A-%D8%AF%D9%8A",
+   "breaking": false,
+   "anti": false,
+   "important": true,
+   "auto": true,
+   "news_time": "2027-01-01T05:07:30Z",
+   "published": "2027-01-01T09:49:31+04:30",
+   "updated": "2027-01-01T09:49:31+04:30",
+   "slug": "2027-01-01-aa6531fd68",
+   "status": "pending",
+   "reason": "",
+   "queued": "2027-01-01T09:49:31+04:30"
+  },
+  {
    "id": "a8fe694ea5",
    "title": "عراقچي: پر ایران برید به سیمه ناامنه کړي",
    "headline": "د ایران د بهرنیو چارو وزیر عباس عراقچي خبرداری ورکړی چې پر دغه هېواد د امریکا احتمالي پوځي برید به د ټولې سیمې امنیت له ګواښ سره مخ کړي.",
@@ -2963,40 +2988,6 @@
    "status": "pending",
    "reason": "",
    "queued": "2026-12-29T16:09:01+04:30"
-  },
-  {
-   "id": "reel-2026-12-29",
-   "type": "reel",
-   "slug": "reel-2026-12-29",
-   "status": "pending",
-   "title": "د نن ورځې مهم خبرونه – النبراس",
-   "summary": "ننني مهم کورني او اقتصادي خبرونه د النبراس نیوز په ماښامي ریل کې ولولئ.",
-   "video": "videos/daily/2026-12-29.mp4",
-   "items": [
-    {
-     "headline": "د برېښنا شرکت رئیس د نېمروز له والي سره په دغه ولایت کې د برېښنا شبکو پراختیا په اړه وکتل.",
-     "location": "نیمروز",
-     "imageUrl": "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/images/auto/2026-12-29-a57ce17dec.jpg",
-     "videoUrl": ""
-    },
-    {
-     "headline": "د احصایې او معلوماتو ادارې د بهرنیو سیلانیانو او کارکوونکو د تګ راتګ شمېرې خپرې کړې دي.",
-     "location": "کابل",
-     "imageUrl": "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/images/auto/2026-12-29-a2d6b6f27f.jpg",
-     "videoUrl": "https://cdn5.telesco.pe/file/4ccd527229.mp4?token=IvONTVldoJ8K45VcU8vuC33jm6OlnQuo3YEbLR7kPBPnn48-XDyFFctRvqDuPljtW2I5cZbw8MOCNTAuPZ-ze-G7Dbg1-pkOfQUe5cnuCuKtOKi8OnqJPr2imLNDhyvRGgWfpNxa2Z88DkHVG2MqVP0Wge8pjvNKfwZXEh9reuS5eVm9--FSiDsVJ-5IteB7zKJsTE5VygoZY0-bpS-ggur5uanOusD1g_2rdO8VigITU_DsGDDgc139QPHXhgWVL1Y4vCxhxM_XxXga4grcBFHcOLmVlSBlC_nLJH38dvLO6p8tiKkCguyZdmG_N0oVfN_dV7aatRpZ3AeZf7izJpT_OSCP0R8Ih1HajZtMrdTjmNp2BtJPB0Z80OaVZPMkjTnrWiM_68qC1UZ-Op_4wrpjByJUHamiEYda7RrtjimaN8n-Ff5npsj_dBNWLqb7VrNozShJ1k1X9vUnI_yiVIiH2si4uXMxVj3oOg-lCWDJpzTx9jAja0mQPwBrNui5jx6pXS1orcJzMOCJLmQ1kHxGkCO7I0bnYQHF2iIc-XmAQTpJUrpAKogiiu2qWWytzvsjXRdDXn6QX94onY6G6IlXt3ujsC4Eae4_6wxGBkNS1P5YPLOFR1qU626bOgp2CNkLpkpLrWjEbEv81IuXUQuE6gYuOCzCYnllIv2QxJg"
-    },
-    {
-     "headline": "د مالیې وزارت وویل چې په تېرو نهو میاشتو کې نږدې پنځه زره ټنه د پسونو غوښه صادره شوې ده.",
-     "location": "کابل",
-     "imageUrl": "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/images/auto/2026-12-29-afa5718851.jpg",
-     "videoUrl": "https://cdn5.telesco.pe/file/3f257f37d1.mp4?token=q80tr31StLwz54hkrJGSwdjhR9FpyLbNBWaXizJLlu5C2a-bqb0vhUn9vSrw2gEDFFPtuSsm-H1buhoVlbmQp69PcwTjLb8KrtBI2krBhcwJY_uE59zkefD7u947UdfpUO0r0c0cERMUOZ1-BTw28ir45g487SO-B-e4C2-Y8Pv7qtZZ-vjABgsF1-sK9ikKEtD4hZqaBzOytZhVa1jdO5sEBeA1srcwWeBRau5VsyT1FLEW9QYVyjACTyblcWtRZDllVhsVq_XYdxYB4LBx9JAH3dZmNLooYVGFxF6Ab08eB0-KXAV2kNxqfcmipBurpLLCuMtmSqpoqe1mJ9812Kj7TUTUWYGHPeFvvBYyYOyTsfYAFVns4nrWK2AvlS21hMpRfNaacyxeqs-UkWGcWMEGvKYN3Hj-3pWLGlwFsBqbdJNLp7musjkou55YBxe6wrWabGC4tFBMPvXoghlp7tXjG1zR15IghKmXi9AIW5lcQsfymDe8_AlFOCPOgZhqds1cJ1qcJjgUGe7rZXSNi7j9Ny4U-N_uj8PxOHoDQArWOFIY4hFafIIkuwFjKA_AityF3Jyt2TrDfdMSSr-DSq3PIj5EHTQhZyx-zZj8LbXpXX9OWiaqjTn1yNd56A0cvh5fdhNzmwW4psFx2Legzi5a22eLGHYS_p1DWGU8hh4"
-    }
-   ],
-   "reason": "خبرونه کورني او اقتصادي دي او کوم سیاسي او حساس مسایل په کې نشته.",
-   "queued": "2026-12-29T04:45:42+04:30",
-   "news_time": "2026-12-29T04:45:42+04:30",
-   "image": "https://raw.githubusercontent.com/abdurahmanqarar-netizen/alnibras/main/images/auto/2026-12-29-a57ce17dec.jpg",
-   "category": "video"
   }
  ]
 }
