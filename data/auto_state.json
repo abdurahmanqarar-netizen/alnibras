@@ -1604,15 +1604,21 @@
   "d760c1ceefb31766": 1798834740.832172,
   "dee8bae8a50adce1": 1798835635.598937,
   "7250ababa33e7310": 1798835635.598937,
-  "fa92a26cba165e44": 1798835635.598937
+  "fa92a26cba165e44": 1798835635.598937,
+  "f427a3f3887ab91a": 1798836570.2967339,
+  "2ed70f0cf3b9dd5e": 1798836570.2967339,
+  "df03f0d8f832cdd9": 1798836570.2967339,
+  "a2e36d7690e955d3": 1798836570.2967339,
+  "47c27fa59b3e440a": 1798836570.2967339,
+  "79b6d47dfc0f56e2": 1798836570.2967339,
+  "76001e41d16f7da5": 1798836570.2967339,
+  "f05e34fbdb76855c": 1798836570.2967339,
+  "1868ba412f44c8b6": 1798836570.2967339,
+  "48ace0390095e6a0": 1798836570.2967339,
+  "41e9e7f45cb28d1b": 1798836570.2967339,
+  "1016b4bd63b70a3b": 1798836570.2967339
  },
  "stories": {
-  "turkey-s400-usa": 1798749266.6729298,
-  "badghis_irrigation_canal_icrc": 1798750143.5621328,
-  "us_iran_military_operations": 1798750143.5621328,
-  "qatar_us_leaders_call": 1798750143.5621328,
-  "aqsa_mosque_restrictions_2026": 1798750143.5621328,
-  "palestinian_casualties_2026": 1798750143.5621328,
   "us-iran-trump-attacks": 1798751044.0084763,
   "red-sea-houthi-attacks": 1798751044.0084763,
   "afghanistan-snow-rain-warning": 1798751044.0084763,
@@ -1722,7 +1728,13 @@
   "yemen-taiz-hospital-attack": 1798833858.2076435,
   "palestinian-prisoner-dies-israel": 1798834740.832172,
   "israel-iran-military-attack-washington": 1798834740.832172,
-  "afghanistan-poverty-line-report": 1798835635.598937
+  "afghanistan-poverty-line-report": 1798835635.598937,
+  "damascus-gate-reconstruction-project": 1798836570.2967339,
+  "gaza-children-killed": 1798836570.2967339,
+  "middle-east-outlook-2027": 1798836570.2967339,
+  "russia-ukraine-truce-violation": 1798836570.2967339,
+  "uk-diplomats-leave-iran": 1798836570.2967339,
+  "palestinian-leadership-condemns-strikes": 1798836570.2967339
  },
  "init": true
 }
