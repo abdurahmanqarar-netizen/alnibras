@@ -1756,24 +1756,15 @@
   "6d2393069fedd318": 1798820332.464639,
   "0729a3ad550ec8b7": 1798820332.464639,
   "0299e7f413fa938c": 1798820332.464639,
-  "67b95fd911febd77": 1798820332.464639
+  "67b95fd911febd77": 1798820332.464639,
+  "3e39f47ee3ba1071": 1798821252.6581883,
+  "5f8b9cbec360aaaa": 1798821252.6581883,
+  "5b67654da96c00d1": 1798821252.6581883,
+  "86fe744ba2f5699b": 1798821252.6581883,
+  "8567c47d87c615e1": 1798821252.6581883,
+  "1c6a7570a2fc1689": 1798821252.6581883
  },
  "stories": {
-  "sar-e-pul-road-project": 1798734076.4256363,
-  "khost-security-cooperation": 1798734076.4256363,
-  "zazai-maidan-khost-report": 1798734076.4256363,
-  "kapisa-water-management": 1798734076.4256363,
-  "kapisa-snowfall-water": 1798734076.4256363,
-  "nimroz-municipality-project": 1798734076.4256363,
-  "refugees-return-afghanistan": 1798734076.4256363,
-  "turkey-bus-crash": 1798734076.4256363,
-  "ariana-flights-bangladesh": 1798734840.7070005,
-  "ministry-health-food-licenses": 1798734840.7070005,
-  "takhar-drug-traffickers-arrested": 1798734840.7070005,
-  "brent-oil-price-rise": 1798734840.7070005,
-  "kabul-lawyers-detained": 1798734840.7070005,
-  "polio-cases-afghanistan-pakistan": 1798734840.7070005,
-  "turkey-condemns-israel-syria": 1798734840.7070005,
   "afghanistan-t20-league-trophy-kabul": 1798735327.596006,
   "un-women-essential-services-afghanistan": 1798735327.596006,
   "afghan-students-lahore-court": 1798735327.596006,
@@ -1912,7 +1903,9 @@
   "pakistan-army-cross-border-threats": 1798817631.4922802,
   "agriculture-farms-gardens-order": 1798818532.8391266,
   "laghman-commercial-center-open": 1798818532.8391266,
-  "iran-fars-afghan-workers-ban": 1798818532.8391266
+  "iran-fars-afghan-workers-ban": 1798818532.8391266,
+  "helmand-kandahar-visit": 1798821252.6581883,
+  "badakhshan-clash-mine": 1798821252.6581883
  },
  "init": true
 }
