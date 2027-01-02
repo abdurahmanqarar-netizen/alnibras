@@ -2032,10 +2032,17 @@
   "9104d13d21a7a6c2": 1798908590.537243,
   "7c7f2be13e2369ad": 1798908590.537243,
   "4827cab0a70460b4": 1798908590.537243,
-  "f1a20a5a3363039a": 1798908590.537243
+  "f1a20a5a3363039a": 1798908590.537243,
+  "fc447db1f19324c4": 1798909432.5599756,
+  "4c1376ca892445a3": 1798909432.5599756,
+  "ac4bdd1309574954": 1798909432.5599756,
+  "ab4a6714e9597c06": 1798909432.5599756,
+  "5dfa1d6c1bb5e64e": 1798909432.5599756,
+  "53282d10f6b31bd5": 1798909432.5599756,
+  "f7bd1b4515f620a4": 1798909432.5599756,
+  "4b8f9a8d6a1bd575": 1798909432.5599756
  },
  "stories": {
-  "helmand-mine-blast": 1798823030.607364,
   "new-townships-construction": 1798823964.4030356,
   "palestinian-injured-salfit": 1798823964.4030356,
   "west-bank-arrests": 1798823964.4030356,
@@ -2246,7 +2253,9 @@
   "france-warship-cyprus-iran": 1798907632.284373,
   "us-military-strikes-iran-targets": 1798907632.284373,
   "israel-military-planning-iran": 1798907632.284373,
-  "middle-east-war-oil-prices-rise": 1798908590.537243
+  "middle-east-war-oil-prices-rise": 1798908590.537243,
+  "kabul-hospital-neurosurgery-department": 1798909432.5599756,
+  "us-pete-hegseth-iran-war-statement": 1798909432.5599756
  },
  "init": true
 }
