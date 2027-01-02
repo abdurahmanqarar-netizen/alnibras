@@ -1864,14 +1864,18 @@
   "e184ca9bcb6cb1fb": 1798879738.8578193,
   "39b084a4a8878e7f": 1798879738.8578193,
   "22062fd3e7e127f3": 1798879738.8578193,
-  "77db556a6d6a85e5": 1798879738.8578193
+  "77db556a6d6a85e5": 1798879738.8578193,
+  "184ef98b34f06929": 1798880693.5940163,
+  "04a8adbba376b226": 1798880693.5940163,
+  "bf13df0b744aa4aa": 1798880693.5940163,
+  "281abade0a919322": 1798880693.5940163,
+  "7c03b6a91a04e645": 1798880693.5940163,
+  "f7f8e70179c13e9a": 1798880693.5940163,
+  "0397dae04e81737d": 1798880693.5940163,
+  "6e6dd3e8d80aece8": 1798880693.5940163,
+  "f0ca2814819b519b": 1798880693.5940163
  },
  "stories": {
-  "uzbekistan-afghanistan-regional-stability-trade": 1798793349.50531,
-  "un-women-private-sector-jobs": 1798793349.50531,
-  "pakistan-noshki-checkpost-attack": 1798793349.50531,
-  "israel-usa-iran-tension": 1798794226.9362242,
-  "hormuz-tanker-fire": 1798794226.9362242,
   "israel-us-iran-conflict-concerns": 1798796027.6169837,
   "turkey-foreign-minister-palestine-support": 1798796027.6169837,
   "agriculture-farms-development": 1798796945.183338,
@@ -2027,7 +2031,8 @@
   "pakistan-naval-chief-speech": 1798879738.8578193,
   "qatar-facility-drone-attack": 1798879738.8578193,
   "kuwait-condemns-iran-attacks": 1798879738.8578193,
-  "bahrain-gulf-security-iran": 1798879738.8578193
+  "bahrain-gulf-security-iran": 1798879738.8578193,
+  "karzai-abdullah-react-iran-attacks": 1798880693.5940163
  },
  "init": true
 }
