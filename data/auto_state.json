@@ -2140,10 +2140,19 @@
   "9ad90b8d0fed57aa": 1798918199.2411635,
   "0a91951cb33b00c8": 1798918199.2411635,
   "f2f87bc06eafb20e": 1798919336.1501682,
-  "00ae5b00d3159e71": 1798919336.1501682
+  "00ae5b00d3159e71": 1798919336.1501682,
+  "7258468e4247e41d": 1798920589.7933202,
+  "fa2f30decbc22d5d": 1798920589.7933202,
+  "3fee18977544bcaf": 1798920589.7933202,
+  "23a7e9fdc8773556": 1798920589.7933202,
+  "1bcbda4723793a31": 1798920589.7933202,
+  "1bbc590df32a28fe": 1798920589.7933202,
+  "ccdfab8838e5097f": 1798920589.7933202,
+  "83089971f18f464c": 1798920589.7933202,
+  "85c3e994b27af713": 1798920589.7933202,
+  "8e2f140ed8583644": 1798920589.7933202
  },
  "stories": {
-  "yemen-taiz-hospital-attack": 1798833858.2076435,
   "palestinian-prisoner-dies-israel": 1798834740.832172,
   "israel-iran-military-attack-washington": 1798834740.832172,
   "afghanistan-poverty-line-report": 1798835635.598937,
@@ -2367,7 +2376,14 @@
   "unicef-children-killed-iran-attacks": 1798916633.9802876,
   "iran-speaker-oil-prices-prediction": 1798916633.9802876,
   "turkey-us-iran-diplomacy": 1798918199.2411635,
-  "iran-middle-east-conflict": 1798919336.1501682
+  "iran-middle-east-conflict": 1798919336.1501682,
+  "iran-nuclear-facility-strike": 1798920589.7933202,
+  "missile-falls-in-daraa-syria": 1798920589.7933202,
+  "iran-targets-us-bases-qatar-uae": 1798920589.7933202,
+  "western-countries-call-middle-east-restraint": 1798920589.7933202,
+  "iraq-airspace-closed-extension": 1798920589.7933202,
+  "gaza-child-injured-by-israeli-bullet": 1798920589.7933202,
+  "explosions-in-tabriz-and-ahvaz": 1798920589.7933202
  },
  "init": true
 }
