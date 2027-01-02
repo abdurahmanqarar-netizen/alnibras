@@ -2022,13 +2022,19 @@
   "415a99d23e842354": 1798907632.284373,
   "ab8bd4d819770362": 1798907632.284373,
   "f9701a556da09f05": 1798907632.284373,
-  "aaa501dfc9b3e61c": 1798907632.284373
+  "aaa501dfc9b3e61c": 1798907632.284373,
+  "fc2171e9a4147fe3": 1798908590.537243,
+  "08202cdf528f3797": 1798908590.537243,
+  "be82390a25b30328": 1798908590.537243,
+  "2f7bc8d6e2bffcd5": 1798908590.537243,
+  "d86a75472d0427cb": 1798908590.537243,
+  "e45cfebd13aafdfd": 1798908590.537243,
+  "9104d13d21a7a6c2": 1798908590.537243,
+  "7c7f2be13e2369ad": 1798908590.537243,
+  "4827cab0a70460b4": 1798908590.537243,
+  "f1a20a5a3363039a": 1798908590.537243
  },
  "stories": {
-  "helmand-kandahar-visit": 1798821252.6581883,
-  "badakhshan-clash-mine": 1798821252.6581883,
-  "weather-snow-rain-forecast": 1798822135.2094665,
-  "zabul-traffic-accident-deaths": 1798822135.2094665,
   "helmand-mine-blast": 1798823030.607364,
   "new-townships-construction": 1798823964.4030356,
   "palestinian-injured-salfit": 1798823964.4030356,
@@ -2239,7 +2245,8 @@
   "iran-leadership-status-araghchi": 1798907632.284373,
   "france-warship-cyprus-iran": 1798907632.284373,
   "us-military-strikes-iran-targets": 1798907632.284373,
-  "israel-military-planning-iran": 1798907632.284373
+  "israel-military-planning-iran": 1798907632.284373,
+  "middle-east-war-oil-prices-rise": 1798908590.537243
  },
  "init": true
 }
