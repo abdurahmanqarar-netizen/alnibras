@@ -2105,13 +2105,21 @@
   "095e5b5b7ddaa99b": 1798914845.113393,
   "3a3f20e8f51556f0": 1798914845.113393,
   "9ebfab8ee3eb427c": 1798914845.113393,
-  "f4115babe8ec2b6e": 1798914845.113393
+  "f4115babe8ec2b6e": 1798914845.113393,
+  "9ff65828c383c102": 1798916633.9802876,
+  "236173a8a6f1bcf7": 1798916633.9802876,
+  "a0689ff9ea3193e5": 1798916633.9802876,
+  "1b65ed567aa10c14": 1798916633.9802876,
+  "c82e47a19b4b1af4": 1798916633.9802876,
+  "60e38ec32bb65a38": 1798916633.9802876,
+  "2791a5ab8527d6b5": 1798916633.9802876,
+  "714a0583fc18b37f": 1798916633.9802876,
+  "10ba116102922d47": 1798916633.9802876,
+  "aa4d4f9fe4f5879c": 1798916633.9802876,
+  "627b36c3caae3264": 1798916633.9802876,
+  "b2ca3353040edf69": 1798916633.9802876
  },
  "stories": {
-  "affordable-housing-project": 1798829408.2063072,
-  "jowzjan-taxi-driver-killed": 1798829408.2063072,
-  "helmand-mine-blast-death": 1798829408.2063072,
-  "kandahar-youth-death-hookah": 1798829408.2063072,
   "trump-iran-military-operation": 1798830256.3990905,
   "samangan-car-accident-river": 1798830256.3990905,
   "ocha-el-nino-afghanistan-flood": 1798831151.1492374,
@@ -2336,7 +2344,12 @@
   "turkey-foreign-minister-iran-stance": 1798914845.113393,
   "azerbaijan-downs-iran-drones": 1798914845.113393,
   "marco-rubio-iran-regime-remarks": 1798914845.113393,
-  "iran-downs-us-drone-strait-of-hormuz": 1798914845.113393
+  "iran-downs-us-drone-strait-of-hormuz": 1798914845.113393,
+  "afghan-investors-fourth-in-pakistan-company-registration": 1798916633.9802876,
+  "iran-war-casualties-us-israel": 1798916633.9802876,
+  "israel-politics-iran-war-strategy": 1798916633.9802876,
+  "unicef-children-killed-iran-attacks": 1798916633.9802876,
+  "iran-speaker-oil-prices-prediction": 1798916633.9802876
  },
  "init": true
 }
