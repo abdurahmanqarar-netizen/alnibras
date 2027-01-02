@@ -2049,15 +2049,23 @@
   "9894f18767c6b55a": 1798910337.374726,
   "c3bbe8b98b37e4ab": 1798910337.374726,
   "c20bdee07752af48": 1798910337.374726,
-  "c3d1b6b67b3fca49": 1798910337.374726
+  "c3d1b6b67b3fca49": 1798910337.374726,
+  "beb72143877741b8": 1798911236.7657657,
+  "468239f5c9149fef": 1798911236.7657657,
+  "bfb502504fab74ae": 1798911236.7657657,
+  "3b48bf34e135d2b5": 1798911236.7657657,
+  "fc1eda6a7985a8ea": 1798911236.7657657,
+  "d599cccb842085c8": 1798911236.7657657,
+  "876423dc098c3186": 1798911236.7657657,
+  "f3a4f434c064a6d6": 1798911236.7657657,
+  "1cd48a8bbb21af72": 1798911236.7657657,
+  "e5a4d70da402d31f": 1798911236.7657657,
+  "35af32b836b85fd8": 1798911236.7657657,
+  "1aa9b29633697587": 1798911236.7657657,
+  "b8e9d2cfc7fafeb6": 1798911236.7657657,
+  "54454e018448c5e4": 1798911236.7657657
  },
  "stories": {
-  "new-townships-construction": 1798823964.4030356,
-  "palestinian-injured-salfit": 1798823964.4030356,
-  "west-bank-arrests": 1798823964.4030356,
-  "trump-ai-video-iran": 1798823964.4030356,
-  "federalism-debate-afghanistan": 1798823964.4030356,
-  "unifil-withdrawal-lebanon": 1798823964.4030356,
   "russia-ukraine-war-casualties": 1798824865.52958,
   "us-car-ban-china-russia-iran": 1798824865.52958,
   "israel-iran-policy-statement": 1798824865.52958,
@@ -2264,7 +2272,16 @@
   "israel-military-planning-iran": 1798907632.284373,
   "middle-east-war-oil-prices-rise": 1798908590.537243,
   "kabul-hospital-neurosurgery-department": 1798909432.5599756,
-  "us-pete-hegseth-iran-war-statement": 1798909432.5599756
+  "us-pete-hegseth-iran-war-statement": 1798909432.5599756,
+  "iran-industrial-complex-attack": 1798911236.7657657,
+  "iran-explosions-night-attacks": 1798911236.7657657,
+  "pakistan-embassy-advisory-saudi-arabia": 1798911236.7657657,
+  "iran-irgc-targets-us-ship": 1798911236.7657657,
+  "israelis-stranded-abroad-airspace-closed": 1798911236.7657657,
+  "israel-missile-debris-hits-central-areas": 1798911236.7657657,
+  "saudi-arabia-summons-iran-ambassador": 1798911236.7657657,
+  "iraq-casualties-recent-attacks-security-council": 1798911236.7657657,
+  "hezbollah-naim-qassem-commander-assassination": 1798911236.7657657
  },
  "init": true
 }
