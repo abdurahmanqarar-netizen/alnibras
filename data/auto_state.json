@@ -1885,15 +1885,21 @@
   "53a8dbddafd74acb": 1798881546.2535403,
   "401795f8c7357b1f": 1798881546.2535403,
   "8210c8c2bdcbce3f": 1798881546.2535403,
-  "7a95efdf60227c32": 1798881546.2535403
+  "7a95efdf60227c32": 1798881546.2535403,
+  "5052c893ae2055ea": 1798884233.548411,
+  "ec454c848757c117": 1798884233.548411,
+  "a20c7cb4e33a97ec": 1798884233.548411,
+  "140b31b94ba9d732": 1798884233.548411,
+  "ccc1d9c710e435a3": 1798884233.548411,
+  "08051095434623b3": 1798884233.548411,
+  "9c676e812c3bdd9e": 1798884233.548411,
+  "fe0811b3e4b6d980": 1798884233.548411,
+  "c6b82c0befada946": 1798884233.548411,
+  "d938ddf5ed1fb8ac": 1798884233.548411,
+  "d1a2b7fe7009ea96": 1798884233.548411,
+  "be6353a515b09f8d": 1798884233.548411
  },
  "stories": {
-  "israel-us-iran-conflict-concerns": 1798796027.6169837,
-  "turkey-foreign-minister-palestine-support": 1798796027.6169837,
-  "agriculture-farms-development": 1798796945.183338,
-  "journalists-press-freedom-2026": 1798796945.183338,
-  "mahmoud-shah-habibi-body": 1798796945.183338,
-  "pakistan-clashes-balochistan-kp": 1798796945.183338,
   "agriculture-production-decree": 1798798738.4957888,
   "agriculture-farms-afghanistan": 1798800557.8702586,
   "afghanistan-football-afc-diploma": 1798800557.8702586,
@@ -2046,7 +2052,14 @@
   "bahrain-gulf-security-iran": 1798879738.8578193,
   "karzai-abdullah-react-iran-attacks": 1798880693.5940163,
   "hormuz-strait-shipping-pause": 1798881546.2535403,
-  "west-bank-warnings": 1798881546.2535403
+  "west-bank-warnings": 1798881546.2535403,
+  "jawzjan-water-projects": 1798884233.548411,
+  "haqqani-madrasa-grad": 1798884233.548411,
+  "balkh-buzkashi-match": 1798884233.548411,
+  "herat-pipe-factory": 1798884233.548411,
+  "baghlan-textile-mill": 1798884233.548411,
+  "kandahar-olive-harvest": 1798884233.548411,
+  "iran-airspace-closed": 1798884233.548411
  },
  "init": true
 }
