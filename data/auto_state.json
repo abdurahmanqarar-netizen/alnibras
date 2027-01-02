@@ -1718,13 +1718,17 @@
   "854179d5fb9354c9": 1798865333.5772758,
   "64ed303c1d187a9a": 1798865333.5772758,
   "da47c268c7907a60": 1798865333.5772758,
-  "f92177b073b4576f": 1798865333.5772758
+  "f92177b073b4576f": 1798865333.5772758,
+  "9d68f0ba9136d2c4": 1798866234.0456517,
+  "4e6f0a39249af38d": 1798866234.0456517,
+  "44ab6d699ce93e30": 1798866234.0456517,
+  "4d441eb6b569a90d": 1798866234.0456517,
+  "8b50882b53ceacd3": 1798866234.0456517,
+  "a576d7a3378383c6": 1798866234.0456517,
+  "f8cd52368d088760": 1798866234.0456517,
+  "4b3bf02e330f23b5": 1798866234.0456517
  },
  "stories": {
-  "khairpur-baby-rat-death": 1798778949.241014,
-  "paktika-khost-road-reconstruction": 1798779833.791313,
-  "kashmir-avalanche-deaths": 1798779833.791313,
-  "iran-us-tension-2026": 1798779833.791313,
   "maidan-wardak-feud-ended": 1798780743.4566724,
   "administrative-commission-meeting": 1798780743.4566724,
   "jihadist-artifacts-collected": 1798780743.4566724,
@@ -1858,7 +1862,9 @@
   "afghan-girls-school-concerns": 1798863534.8758752,
   "trump-iran-press-conference": 1798863534.8758752,
   "former-afghan-military-balochistan": 1798865333.5772758,
-  "khairpur-newborn-death-investigation": 1798865333.5772758
+  "khairpur-newborn-death-investigation": 1798865333.5772758,
+  "bamiyan-roads-blocked-snow-storm": 1798866234.0456517,
+  "new-york-mayor-condemns-iran-strikes": 1798866234.0456517
  },
  "init": true
 }
